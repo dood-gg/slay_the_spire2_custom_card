@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!--
-    dood Custom Cards: dood.gg のカード作成キットで作られたカードを Slay the Spire 2 の報酬プールに混ぜる mod。
+    slay_the_spire2_custom_card: dood.gg のカードメーカーで作られたカードを Slay the Spire 2 の報酬プールに混ぜる mod。
     ビルド: build.ps1 を参照（ゲーム同梱の sts2.dll / 0Harmony.dll / GodotSharp.dll を参照する）。
   -->
 

@@ -23,8 +23,12 @@ if ($LASTEXITCODE -ne 0) { throw "build failed ($LASTEXITCODE)" }
 $dll = Join-Path $root "bin\Release\slay_the_spire2_custom_card.dll"
 if (-not (Test-Path $dll)) { throw "DLL not found: $dll" }
 
-$stage = Join-Path $root "dist\mods\slay_the_spire2_custom_card"
-if (Test-Path $stage) { Remove-Item -Recurse -Force $stage }
+# **dist\mods ごと作り直す。** $stage だけ消すと、改名したときに旧名の staging が隣に残り、
+# そこから zip を作ると「id の違う同じ mod」が 2 本入って同じ札が二重登録される（2026-12-21 に
+# spire_dood_custom_card の残骸で踏みかけた）。
+$modsRoot = Join-Path $root "dist\mods"
+if (Test-Path $modsRoot) { Remove-Item -Recurse -Force $modsRoot }
+$stage = Join-Path $modsRoot "slay_the_spire2_custom_card"
 New-Item -ItemType Directory -Force $stage | Out-Null
 Copy-Item $dll $stage
 Copy-Item (Join-Path $root "slay_the_spire2_custom_card.json") $stage

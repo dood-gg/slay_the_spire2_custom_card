@@ -24,7 +24,7 @@ Download page (built zip + checksums): <https://dood.gg/en/slay-the-spire-2/mod/
   each run remembers what it was started with — loading an older save does not change that run.
 - **Does not spoil your statistics.** A run started with custom cards **on** is marked as modded:
   [dood Pick Log](https://dood.gg/en/slay-the-spire-2/mod/) 0.13.1+ reads `current_run.json` written by
-  this mod and does not upload it (0.13.0 only knew the old mod id, so pair 0.2.0 with 0.13.1 or later). A run started with custom cards **off** is an unmodified run and is
+  this mod and does not upload it (0.13.0 only knew this mod's earlier id, so pair 0.2.0 with 0.13.1 or later). A run started with custom cards **off** is an unmodified run and is
   uploaded as before.
 - **Shows them in the compendium.** Loaded custom cards are always listed under their character in the
   card library, whether the switch is on or off.
@@ -135,7 +135,7 @@ Mega Crit Games とは無関係です。配布物（zip とチェックサム）
 - **既定はオフ・ラン単位**: メインメニューの「カスタムカード: オフ / オン」で切り替え（初回は確認が出ます）。
   切り替えは**次に始めるラン**から効き、各ランは始めたときの状態を覚えています。
 - **統計を汚さない**: カスタムカードを**オン**で始めたランは改変扱いになり、dood Pick Log 0.13.1 以降が
-  `current_run.json` を読んで送信しません（0.13.0 は旧 mod 名しか知らないので、0.2.0 とは 0.13.1 以降を組みます）。**オフ**で始めたランは通常のランとして今までどおり送られます。
+  `current_run.json` を読んで送信しません（0.13.0 はそれ以前の mod 名しか知らないので、0.2.0 とは 0.13.1 以降を組みます）。**オフ**で始めたランは通常のランとして今までどおり送られます。
 - **図鑑に出る**: 読み込んだカードは、オン・オフにかかわらず図鑑のそのキャラクターの並びに出ます。
 - **5 言語**: 本文は効果テンプレからゲームと同じ言い回しで組みます（jpn / eng / kor / zhs / zht。他は英語）。
   数はゲームの `DynamicVar` なので、強化の差分色も筋力・脆弱を含めた予告値もゲームが計算します。
