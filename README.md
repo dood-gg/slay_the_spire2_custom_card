@@ -12,7 +12,8 @@ Download page (built zip + checksums): <https://dood.gg/en/slay-the-spire-2/mod/
 - **Brings community cards into a run.** At startup the mod downloads a pack of player-made cards
   (`GET /custom-cards/pack` on dood.gg) and turns each one into a real card: it appears in card
   rewards, shops, transforms and in-combat generation for the character whose colour it was made for.
-  At the time of writing the pack is seeded with five sample cards (one per character) made by dood.gg.
+  At the time of writing the pack is seeded with 35 sample cards made by dood.gg — seven per character,
+  weighted toward commons so they actually turn up in a run.
 - **Only cards whose author agreed.** The API returns a card only if its author ticked *"allow this
   card and its art to be handed out in the dood mod"*. Card art and free text belong to their authors.
   Authors can delete their own card on the site, and anything reported is taken down — it then
@@ -40,20 +41,69 @@ Download page (built zip + checksums): <https://dood.gg/en/slay-the-spire-2/mod/
 
 The pack is live data, so this is a snapshot — taken 2026-12-21 from
 `GET https://api.dood.gg/custom-cards/pack?game=slay-the-spire-2`. Call that URL for the current list.
-Right now it holds the five seed cards dood.gg made, one per character. Values in brackets are the
-upgraded ones; the in-game wording is composed by the mod from the game's own effect templates.
+Right now it holds **35 cards** (Ironclad 7 / Silent 7 / Defect 7 / Necrobinder 7 / Regent 7), 35 of them with art. Values in brackets are the upgraded ones; effects are shown in the Card Maker's template notation, because the in-game wording is composed by the mod from the game's own effect templates in the player's language.
 
-| Character | Card | Type | Rarity | Cost | Effect | Art |
-|---|---|---|---|---|---|---|
-| Ironclad | 鉄拳二打 | Attack | Common | 1 | Deal 5 (7) damage twice to one enemy | yes |
-| Silent | 仕込み毒 | Skill | Common | 1 | Apply 3 (5) Poison to one enemy, draw 1 card | yes |
-| Defect | 集束障壁 | Skill | Uncommon | 1 | Gain 8 (11) Block and 1 Focus | yes |
-| Necrobinder | 死霊の渦 | Attack | Uncommon | 2 | Deal 6 (9) damage to all enemies, lose 3 HP. Exhaust | yes |
-| Regent | 王の号令 | Power | Uncommon | 1 | Gain 2 (3) Strength | yes |
+### Ironclad
 
-All five were posted by **dood** with the mod-distribution box ticked, in Japanese; the mod shows each
-one in the player's own language. They carry no votes, so anything the community publishes and likes
-ranks above them and pushes them out of the per-colour slots.
+| Card | Type | Rarity | Cost | Effects | Keywords |
+|---|---|---|---|---|---|
+| 傷を抉る | Skill | Common | 0 | loseHp 3 / energy 1 / draw 1(2) | Exhaust |
+| 業火薙ぎ | Attack | Common | 2 | damage 10(14) all / apply Vulnerable 1 all | — |
+| 血煙の一撃 | Attack | Common | 1 | loseHp 2 / damage 11(15) | — |
+| 鉄拳二打 | Attack | Common | 1 | damage 5(7)x2 | — |
+| 焼灼 | Skill | Uncommon | 2 | block 11(14) / heal 4(6) | — |
+| 鋼の肌 | Power | Uncommon | 1 | gain Plating 3(4) / gain Strength 1 | — |
+| 乱打の嵐 | Attack | Rare | 2 | damage 6(7)x3 / block 10 | Exhaust |
+
+### Silent
+
+| Card | Type | Rarity | Cost | Effects | Keywords |
+|---|---|---|---|---|---|
+| 仕込み毒 | Skill | Common | 1 | apply Poison 3(5) / draw 1 | — |
+| 毒粉撒き | Skill | Common | 1 | apply Poison 3(4) all | — |
+| 蛇鱗の構え | Skill | Common | 1 | block 5(8) / apply Poison 3(4) | — |
+| 霞斬り | Attack | Common | 1 | damage 5(7) / apply Weak 1 / draw 1 | — |
+| 抜き足 | Power | Uncommon | 1 | gain Dexterity 1(2) / draw 1 | — |
+| 虚を突く | Skill | Uncommon | 0 | energy 1(2) / apply Weak 1(2) / draw 1 | Exhaust |
+| 毒牙一閃 | Attack | Rare | 1 | damage 10(15) / apply Poison 4 | Exhaust |
+
+### Defect
+
+| Card | Type | Rarity | Cost | Effects | Keywords |
+|---|---|---|---|---|---|
+| 蓄電装甲 | Skill | Common | 1 | block 6(9) / energy 1 | Exhaust |
+| 連装パルス | Attack | Common | 1 | damage 4(5)x2 / apply Vulnerable 1 | — |
+| 予備電源 | Skill | Uncommon | 0 | energy 1 / draw 1(2) | Exhaust |
+| 反動推進 | Attack | Uncommon | 2 | block 9(12) / damage 9(12) | — |
+| 集束障壁 | Skill | Uncommon | 1 | block 8(11) / gain Focus 1 | — |
+| 自己診断 | Skill | Rare | 2 | gain Focus 1 / draw 2(3) | Exhaust |
+| 過励起回路 | Power | Rare | 2 | gain Focus 2 / draw 2(3) | — |
+
+### Necrobinder
+
+| Card | Type | Rarity | Cost | Effects | Keywords |
+|---|---|---|---|---|---|
+| 亡者の盾 | Skill | Common | 1 | block 8(11) | Ethereal |
+| 骨片の牙 | Attack | Common | 1 | damage 4(6)x2 / apply Vulnerable 1 | — |
+| 怨念の骸鎧 | Power | Uncommon | 1 | gain Plating 3(4) | — |
+| 死霊の渦 | Attack | Uncommon | 2 | damage 6(9) all / loseHp 3 | Exhaust |
+| 腐臭の霧 | Skill | Uncommon | 1 | apply Weak 1(2) all / apply Vulnerable 1 all | Exhaust |
+| 霊視 | Skill | Uncommon | 0 | draw 1(2) | Ethereal |
+| 鬼哭 | Attack | Rare | 3 | damage 21(27) all / apply Weak 2 all | Retain |
+
+### Regent
+
+| Card | Type | Rarity | Cost | Effects | Keywords |
+|---|---|---|---|---|---|
+| 星冠の裁き | Attack | Common | 1 | damage 7(10) / apply Weak 1 / apply Vulnerable 1 | — |
+| 星鉄の板金 | Skill | Common | 1 | block 5(8) / gain Plating 3 | — |
+| 王笏の一突き | Attack | Common | 0 | damage 4 / gain Vigor 2(4) | — |
+| 君臨の構え | Skill | Uncommon | 1 | block 7(10) / apply Weak 1 all | — |
+| 恒星の刺突 | Attack | Uncommon | 2 | damage 13(16) / energy 1 / draw 1 | — |
+| 王の号令 | Power | Uncommon | 1 | gain Strength 2(3) | — |
+| 煌星の斉射 | Attack | Rare | 2 | damage 6(7)x3 all / apply Vulnerable 1 all | Exhaust |
+
+Posted by **dood** (35), all with the mod-distribution box ticked, in Japanese; the mod shows each one in the player's own language. Up to 12 per colour and 100 in total make it into the pack, most-liked first, so anything the community publishes and likes ranks above cards with no votes.
 
 ## Install
 
@@ -129,7 +179,7 @@ Mega Crit Games とは無関係です。配布物（zip とチェックサム）
 [mod のページ](https://dood.gg/ja/%E3%82%B9%E3%83%AC%E3%82%A4%E3%82%B6%E3%82%B9%E3%83%91%E3%82%A4%E3%82%A22/mod/)にあります。
 
 - **何をするか**: 起動時にカードの束を取り、1 枚ずつ本物のカードにします。報酬・店・変化・戦闘中の生成に、
-  その色（キャラクター）のカードとして出ます。初期の束には dood.gg のサンプル 5 枚（5 キャラに 1 枚ずつ）が入っています。
+  その色（キャラクター）のカードとして出ます。初期の束には dood.gg のサンプル 35 枚（5 キャラに 7 枚ずつ）が入っています。
 - **同意したカードだけ**: 作者が「この札と絵を mod で配ってよい」にチェックしたものだけを API が返します。絵と自由入力の文は作者のものです。
 - **束の大きさ**: 色ごと 12 枚・全体 100 枚まで、いいねの多い順。`pinned_ids` で特定のカードを必ず入れられます。
 - **既定はオフ・ラン単位**: メインメニューの「カスタムカード: オフ / オン」で切り替え（初回は確認が出ます）。
@@ -145,19 +195,70 @@ Mega Crit Games とは無関係です。配布物（zip とチェックサム）
 
 束は生きたデータなので、これは 2026-12-21 時点の写しです（取得元は
 `GET https://api.dood.gg/custom-cards/pack?game=slay-the-spire-2`。最新はこの URL で引けます）。
-いまは dood.gg が用意した 5 枚（5 キャラに 1 枚ずつ）だけです。括弧は強化後の値で、
-ゲーム内の文面は mod がゲーム本体の効果テンプレから組みます。
+いまは **35 枚**（アイアンクラッド 7 / サイレント 7 / ディフェクト 7 / ネクロバインダー 7 / リージェント 7）で、うち 35 枚に絵があります。括弧は強化後の値です。
+効果は**カードメーカーのテンプレの記法**で書いています。ゲーム内の文面は mod がゲーム本体の効果テンプレから遊ぶ人の言語で組むので、ここに日本語の文を書くと食い違います。
 
-| キャラクター | カード | 種類 | レアリティ | コスト | 効果 | 絵 |
-|---|---|---|---|---|---|---|
-| アイアンクラッド | 鉄拳二打 | アタック | コモン | 1 | 敵 1 体に 5（7）ダメージを 2 回 | あり |
-| サイレント | 仕込み毒 | スキル | コモン | 1 | 敵 1 体に毒 3（5）、1 ドロー | あり |
-| ディフェクト | 集束障壁 | スキル | アンコモン | 1 | ブロック 8（11）、集中力 1 | あり |
-| ネクロバインダー | 死霊の渦 | アタック | アンコモン | 2 | 敵全体に 6（9）ダメージ、体力を 3 失う。消滅 | あり |
-| リージェント | 王の号令 | パワー | アンコモン | 1 | 筋力 2（3） | あり |
+#### アイアンクラッド
 
-5 枚とも投稿者は **dood**、言語は日本語で、mod での配布に同意済みです（表示は遊ぶ人の言語になります）。
-いいねは 0 なので、利用者が投稿していいねの付いたカードが出てくれば、色ごとの枠から押し出されます。
+| カード | 種類 | レアリティ | コスト | 効果 | キーワード |
+|---|---|---|---|---|---|
+| 傷を抉る | スキル | コモン | 0 | loseHp 3 / energy 1 / draw 1(2) | Exhaust |
+| 業火薙ぎ | アタック | コモン | 2 | damage 10(14) all / apply Vulnerable 1 all | — |
+| 血煙の一撃 | アタック | コモン | 1 | loseHp 2 / damage 11(15) | — |
+| 鉄拳二打 | アタック | コモン | 1 | damage 5(7)x2 | — |
+| 焼灼 | スキル | アンコモン | 2 | block 11(14) / heal 4(6) | — |
+| 鋼の肌 | パワー | アンコモン | 1 | gain Plating 3(4) / gain Strength 1 | — |
+| 乱打の嵐 | アタック | レア | 2 | damage 6(7)x3 / block 10 | Exhaust |
+
+#### サイレント
+
+| カード | 種類 | レアリティ | コスト | 効果 | キーワード |
+|---|---|---|---|---|---|
+| 仕込み毒 | スキル | コモン | 1 | apply Poison 3(5) / draw 1 | — |
+| 毒粉撒き | スキル | コモン | 1 | apply Poison 3(4) all | — |
+| 蛇鱗の構え | スキル | コモン | 1 | block 5(8) / apply Poison 3(4) | — |
+| 霞斬り | アタック | コモン | 1 | damage 5(7) / apply Weak 1 / draw 1 | — |
+| 抜き足 | パワー | アンコモン | 1 | gain Dexterity 1(2) / draw 1 | — |
+| 虚を突く | スキル | アンコモン | 0 | energy 1(2) / apply Weak 1(2) / draw 1 | Exhaust |
+| 毒牙一閃 | アタック | レア | 1 | damage 10(15) / apply Poison 4 | Exhaust |
+
+#### ディフェクト
+
+| カード | 種類 | レアリティ | コスト | 効果 | キーワード |
+|---|---|---|---|---|---|
+| 蓄電装甲 | スキル | コモン | 1 | block 6(9) / energy 1 | Exhaust |
+| 連装パルス | アタック | コモン | 1 | damage 4(5)x2 / apply Vulnerable 1 | — |
+| 予備電源 | スキル | アンコモン | 0 | energy 1 / draw 1(2) | Exhaust |
+| 反動推進 | アタック | アンコモン | 2 | block 9(12) / damage 9(12) | — |
+| 集束障壁 | スキル | アンコモン | 1 | block 8(11) / gain Focus 1 | — |
+| 自己診断 | スキル | レア | 2 | gain Focus 1 / draw 2(3) | Exhaust |
+| 過励起回路 | パワー | レア | 2 | gain Focus 2 / draw 2(3) | — |
+
+#### ネクロバインダー
+
+| カード | 種類 | レアリティ | コスト | 効果 | キーワード |
+|---|---|---|---|---|---|
+| 亡者の盾 | スキル | コモン | 1 | block 8(11) | Ethereal |
+| 骨片の牙 | アタック | コモン | 1 | damage 4(6)x2 / apply Vulnerable 1 | — |
+| 怨念の骸鎧 | パワー | アンコモン | 1 | gain Plating 3(4) | — |
+| 死霊の渦 | アタック | アンコモン | 2 | damage 6(9) all / loseHp 3 | Exhaust |
+| 腐臭の霧 | スキル | アンコモン | 1 | apply Weak 1(2) all / apply Vulnerable 1 all | Exhaust |
+| 霊視 | スキル | アンコモン | 0 | draw 1(2) | Ethereal |
+| 鬼哭 | アタック | レア | 3 | damage 21(27) all / apply Weak 2 all | Retain |
+
+#### リージェント
+
+| カード | 種類 | レアリティ | コスト | 効果 | キーワード |
+|---|---|---|---|---|---|
+| 星冠の裁き | アタック | コモン | 1 | damage 7(10) / apply Weak 1 / apply Vulnerable 1 | — |
+| 星鉄の板金 | スキル | コモン | 1 | block 5(8) / gain Plating 3 | — |
+| 王笏の一突き | アタック | コモン | 0 | damage 4 / gain Vigor 2(4) | — |
+| 君臨の構え | スキル | アンコモン | 1 | block 7(10) / apply Weak 1 all | — |
+| 恒星の刺突 | アタック | アンコモン | 2 | damage 13(16) / energy 1 / draw 1 | — |
+| 王の号令 | パワー | アンコモン | 1 | gain Strength 2(3) | — |
+| 煌星の斉射 | アタック | レア | 2 | damage 6(7)x3 all / apply Vulnerable 1 all | Exhaust |
+
+投稿者は **dood**（35 枚）。いずれも mod での配布に同意済みで、言語は日本語です（表示は遊ぶ人の言語になります）。束に入るのは色ごと 12 枚・全体 100 枚までで、いいねの多い順です。
 
 導入は zip をゲームのフォルダに展開（`mods\slay_the_spire2_custom_card\`）→ *Mods* で有効化 → 再起動。
 **初回の起動には束のキャッシュが無いので、カードは 2 回目の起動から出ます**（型はゲームの初期化中にしか作れないため）。
