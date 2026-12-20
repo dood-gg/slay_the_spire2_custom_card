@@ -1,0 +1,74 @@
+using MegaCrit.Sts2.Core.Logging;
+
+namespace DoodCustomCards;
+
+/// <summary>
+/// dood.gg の API との通信。
+/// - `HttpClient` は Godot.HttpClient と名前が衝突するので System.Net.Http を完全修飾。
+/// - api.dood.gg は短い User-Agent を受け付けないことがあるので、ブラウザ風の UA に mod 名と版を添える（dood Pick Log と同じ）。
+/// - 絵は POST /media が置いた `https://…/uploads/images/…` だけ落とす（API も同じ規則で受け付けている）。
+/// - 起動時の同期取得は Task.Run の中で await し、メインスレッド（Godot の同期コンテキスト）で待つだけにする。
+/// </summary>
+internal static class DoodApi
+{
+    public static string PackUrl =>
+        $"{ModConfig.ApiBase}/custom-cards/pack?game=slay-the-spire-2&per_color={ModConfig.PerColor}&limit={ModConfig.MaxCards}";
+
+    public static string CardUrl(string id) => $"{ModConfig.ApiBase}/custom-cards/{Uri.EscapeDataString(id)}";
+
+    private static System.Net.Http.HttpClient Create(int timeoutSeconds)
+    {
+        var handler = new System.Net.Http.HttpClientHandler { AutomaticDecompression = System.Net.DecompressionMethods.All };
+        var http = new System.Net.Http.HttpClient(handler) { Timeout = TimeSpan.FromSeconds(timeoutSeconds) };
+        http.DefaultRequestHeaders.TryAddWithoutValidation(
+            "User-Agent",
+            $"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) DoodCustomCards/{ModEntry.Version} Chrome/130.0 Safari/537.36");
+        http.DefaultRequestHeaders.TryAddWithoutValidation("Accept", "application/json");
+        return http;
+    }
+
+    /// <summary>起動時に使う短い同期取得。失敗は null（ログだけ）。</summary>
+    public static string? GetSync(string url, int timeoutSeconds, string what)
+    {
+        try
+        {
+            return Task.Run(() => GetAsync(url, timeoutSeconds, what)).GetAwaiter().GetResult();
+        }
+        catch (Exception e)
+        {
+            Log.Warn($"[DoodCustomCards] {what} failed: {e.Message}");
+            return null;
+        }
+    }
+
+    public static async Task<string?> GetAsync(string url, int timeoutSeconds, string what)
+    {
+        using var http = Create(timeoutSeconds);
+        using var res = await http.GetAsync(url).ConfigureAwait(false);
+        if (!res.IsSuccessStatusCode)
+        {
+            Log.Warn($"[DoodCustomCards] {what} HTTP {(int)res.StatusCode}");
+            return null;
+        }
+        return await res.Content.ReadAsStringAsync().ConfigureAwait(false);
+    }
+
+    public static bool IsAllowedArtUrl(string url)
+    {
+        if (!Uri.TryCreate(url, UriKind.Absolute, out var u)) return false;
+        if (!string.Equals(u.Scheme, "https", StringComparison.OrdinalIgnoreCase)) return false;
+        return u.AbsolutePath.Contains("/uploads/images/", StringComparison.Ordinal);
+    }
+
+    /// <summary>絵を落とす（12MB まで）。許可されない URL・失敗は null。</summary>
+    public static async Task<byte[]?> DownloadAsync(string url, int maxBytes = 12_000_000)
+    {
+        if (!IsAllowedArtUrl(url)) return null;
+        using var http = Create(30);
+        using var res = await http.GetAsync(url, System.Net.Http.HttpCompletionOption.ResponseHeadersRead).ConfigureAwait(false);
+        if (!res.IsSuccessStatusCode) return null;
+        if (res.Content.Headers.ContentLength is long len && len > maxBytes) return null;
+        byte[] bytes = await res.Content.ReadAsByteArrayAsync().ConfigureAwait(false);
+        return bytes.Length > maxBytes ? null : bytes;
+    }
+}
