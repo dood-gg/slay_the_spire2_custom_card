@@ -13,4 +13,3 @@ dist/
 *.dll
 *.pdb
 sample-cards-*.json
-local_cards.json

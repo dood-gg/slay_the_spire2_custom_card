@@ -7,7 +7,7 @@ using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
 
-namespace DoodCustomCards;
+namespace spire_dood_custom_card;
 
 /// <summary>効果テンプレ 1 件を、ゲームの命令と DynamicVar に写したもの。</summary>
 internal sealed class Step
@@ -144,7 +144,7 @@ internal sealed class EffectPlan
                     s.PowerType = ResolvePower(e.Str("power", ""));
                     if (s.PowerType == null)
                     {
-                        Log.Warn($"[DoodCustomCards] '{d.Name}': power '{e.Str("power", "")}' is not in this game; effect skipped");
+                        Log.Warn($"[spire_dood_custom_card] '{d.Name}': power '{e.Str("power", "")}' is not in this game; effect skipped");
                         continue;
                     }
                     s.Var = Name(s.PowerType.Name);

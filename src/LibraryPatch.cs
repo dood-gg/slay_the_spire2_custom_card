@@ -4,7 +4,7 @@ using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes.Screens.CardLibrary;
 
-namespace DoodCustomCards;
+namespace spire_dood_custom_card;
 
 /// <summary>
 /// 図鑑（カードライブラリ）にカスタムカードを出す（2026-12-17）。
@@ -38,11 +38,11 @@ internal static class LibraryGridReadyPatch
                 present.Add(card.Id);
                 added++;
             }
-            if (added > 0) Log.Info($"[DoodCustomCards] card library: added {added} custom cards to the list");
+            if (added > 0) Log.Info($"[spire_dood_custom_card] card library: added {added} custom cards to the list");
         }
         catch (Exception e)
         {
-            Log.Warn($"[DoodCustomCards] card library list patch failed: {e.Message}");
+            Log.Warn($"[spire_dood_custom_card] card library list patch failed: {e.Message}");
         }
     }
 

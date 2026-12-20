@@ -1,6 +1,6 @@
-# spire_dood
+# spire_dood_custom_card
 
-Source of **dood Custom Cards**, an unofficial mod for **Slay the Spire 2** that adds cards made by
+Source of **spire_dood_custom_card**, an unofficial mod for **Slay the Spire 2** that adds cards made by
 players with the [dood.gg Card Maker](https://dood.gg/en/slay-the-spire-2/card-maker/) to the game's
 card reward pools.
 
@@ -38,8 +38,8 @@ Download page (built zip + checksums): <https://dood.gg/en/slay-the-spire-2/mod/
 
 ## Install
 
-Extract the zip over the game folder so you get `mods\DoodCustomCards\DoodCustomCards.dll` and
-`DoodCustomCards.json`, start the game, enable **dood Custom Cards** under *Mods*, and restart when asked.
+Extract the zip over the game folder so you get `mods\spire_dood_custom_card\spire_dood_custom_card.dll` and
+`spire_dood_custom_card.json`, start the game, enable **spire_dood_custom_card** under *Mods*, and restart when asked.
 Requires game version 0.115.0 or later.
 
 The first launch has no cached pack yet, so cards appear from the **second** launch
@@ -53,7 +53,6 @@ The first launch has no cached pack yet, so cards appear from the **second** lau
 |---|---|
 | `config.json` | `enabled`, `consent_accepted`, `fetch`, `api_base`, `per_color`, `max_cards`, `refresh_hours`, `pinned_ids` |
 | `cards.json` | the cached card pack — the cards used at the *next* launch. Rewritten when the mod refreshes |
-| `local_cards.json` | optional, hand-made, never written by the mod: an array (or `{"cards":[…]}`) of rows in the API's shape. Merged on top of the pack, not counted against the per-colour cap, same id wins over the pack. For trying your own cards before sharing them |
 | `art/<uid>.img` | downloaded card art |
 | `runs.json` | run start time → whether custom cards were on for that run |
 | `current_run.json` | the current run's start time and switch state (read by dood Pick Log) |
@@ -104,7 +103,7 @@ MIT licensed (see `LICENSE`). Slay the Spire 2 is a trademark of Mega Crit Games
 
 ## 日本語
 
-**spire_dood** は、Slay the Spire 2 の非公式 mod **dood Custom Cards** のソースです。
+**spire_dood_custom_card** は、Slay the Spire 2 の非公式 mod のソースです。
 [dood.gg のカード作成キット](https://dood.gg/ja/%E3%82%B9%E3%83%AC%E3%82%A4%E3%82%B6%E3%82%B9%E3%83%91%E3%82%A4%E3%82%A22/%E3%82%AB%E3%83%BC%E3%83%89%E4%BD%9C%E6%88%90/)
 で作られ、作者が配布に同意したカードを、ゲームのカード報酬プールに混ぜます。
 Mega Crit Games とは無関係です。配布物（zip とチェックサム）は
@@ -123,6 +122,6 @@ Mega Crit Games とは無関係です。配布物（zip とチェックサム）
   数はゲームの `DynamicVar` なので、強化の差分色も筋力・脆弱を含めた予告値もゲームが計算します。
 - **送信はしません**: 通信はカードの束と絵の取得だけ。`config.json` の `{"fetch": false}` で通信を止められます。
 
-導入は zip をゲームのフォルダに展開（`mods\DoodCustomCards\`）→ *Mods* で有効化 → 再起動。
+導入は zip をゲームのフォルダに展開（`mods\spire_dood_custom_card\`）→ *Mods* で有効化 → 再起動。
 **初回の起動には束のキャッシュが無いので、カードは 2 回目の起動から出ます**（型はゲームの初期化中にしか作れないため）。
 手元のファイル・仕組み・制限・ビルド方法は上の英語の節と同じです。

@@ -3,7 +3,7 @@ using System.Text.Json;
 using Godot;
 using MegaCrit.Sts2.Core.Logging;
 
-namespace DoodCustomCards;
+namespace spire_dood_custom_card;
 
 /// <summary>
 /// user://dood_custom_cards/config.json（%APPDATA%\SlayTheSpire2\dood_custom_cards\config.json）。無ければ既定値で作る。
@@ -67,11 +67,11 @@ internal static class ModConfig
                 }
                 PinnedIds = list;
             }
-            Log.Info($"[DoodCustomCards] config: enabled={Enabled} consent={ConsentAccepted} fetch={Fetch} per_color={PerColor} max_cards={MaxCards} pinned={PinnedIds.Count}");
+            Log.Info($"[spire_dood_custom_card] config: enabled={Enabled} consent={ConsentAccepted} fetch={Fetch} per_color={PerColor} max_cards={MaxCards} pinned={PinnedIds.Count}");
         }
         catch (Exception e)
         {
-            Log.Warn($"[DoodCustomCards] config.json ignored: {e.Message}");
+            Log.Warn($"[spire_dood_custom_card] config.json ignored: {e.Message}");
         }
     }
 
@@ -95,7 +95,7 @@ internal static class ModConfig
         }
         catch (Exception e)
         {
-            Log.Warn($"[DoodCustomCards] config.json could not be written: {e.Message}");
+            Log.Warn($"[spire_dood_custom_card] config.json could not be written: {e.Message}");
         }
     }
 

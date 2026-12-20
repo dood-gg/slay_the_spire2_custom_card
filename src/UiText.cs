@@ -1,4 +1,4 @@
-namespace DoodCustomCards;
+namespace spire_dood_custom_card;
 
 /// <summary>
 /// メインメニューの切替ボタンと同意ポップアップの文言（main_menu_ui テーブルに足す）。

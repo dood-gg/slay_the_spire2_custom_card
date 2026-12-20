@@ -8,7 +8,7 @@ using MegaCrit.Sts2.Core.Nodes.GodotExtensions;
 using MegaCrit.Sts2.Core.Nodes.Multiplayer;
 using MegaCrit.Sts2.Core.Nodes.Screens.MainMenu;
 
-namespace DoodCustomCards;
+namespace spire_dood_custom_card;
 
 /// <summary>
 /// メインメニューの文字ボタン列（%MainMenuTextButtons）に「カスタムカード: オン/オフ」を足す。
@@ -22,7 +22,7 @@ namespace DoodCustomCards;
 /// </summary>
 internal static class MainMenuToggle
 {
-    private const string NodeName = "DoodCustomCardsButton";
+    private const string NodeName = "spire_dood_custom_cardButton";
     private static readonly MethodInfo? FocusedMethod = AccessTools.Method(typeof(NMainMenu), "MainMenuButtonFocused");
     private static readonly MethodInfo? UnfocusedMethod = AccessTools.Method(typeof(NMainMenu), "MainMenuButtonUnfocused");
     private static bool _busy;
@@ -32,14 +32,14 @@ internal static class MainMenuToggle
         Control? container = menu.GetNodeOrNull<Control>("%MainMenuTextButtons") ?? menu.GetNodeOrNull<Control>("MainMenuTextButtons");
         if (container == null)
         {
-            Log.Warn("[DoodCustomCards] MainMenuTextButtons not found; no toggle button");
+            Log.Warn("[spire_dood_custom_card] MainMenuTextButtons not found; no toggle button");
             return;
         }
         if (container.GetNodeOrNull(NodeName) != null) return;
         var settings = container.GetNodeOrNull<NMainMenuTextButton>("SettingsButton");
         if (settings == null)
         {
-            Log.Warn("[DoodCustomCards] SettingsButton not found; no toggle button");
+            Log.Warn("[spire_dood_custom_card] SettingsButton not found; no toggle button");
             return;
         }
         Node? quit = container.GetNodeOrNull<Node>("QuitButton");
@@ -64,7 +64,7 @@ internal static class MainMenuToggle
                 try { UnfocusedMethod.Invoke(menu, new object[] { b }); } catch { }
             }));
         }
-        Log.Info($"[DoodCustomCards] main menu toggle installed (enabled={ModConfig.Enabled}, cards={CardRegistry.Count})");
+        Log.Info($"[spire_dood_custom_card] main menu toggle installed (enabled={ModConfig.Enabled}, cards={CardRegistry.Count})");
     }
 
     private static void RefreshLabel(NMainMenuTextButton button)
@@ -75,7 +75,7 @@ internal static class MainMenuToggle
         }
         catch (Exception e)
         {
-            Log.Warn($"[DoodCustomCards] toggle label failed: {e.Message}");
+            Log.Warn($"[spire_dood_custom_card] toggle label failed: {e.Message}");
         }
     }
 
@@ -90,7 +90,7 @@ internal static class MainMenuToggle
                 ModConfig.Enabled = false;
                 ModConfig.Save();
                 RefreshLabel(button);
-                Log.Info("[DoodCustomCards] custom cards: off (applies to the next run)");
+                Log.Info("[spire_dood_custom_card] custom cards: off (applies to the next run)");
                 return;
             }
             if (!ModConfig.ConsentAccepted)
@@ -102,7 +102,7 @@ internal static class MainMenuToggle
             ModConfig.Enabled = true;
             ModConfig.Save();
             RefreshLabel(button);
-            Log.Info("[DoodCustomCards] custom cards: on (applies to the next run)");
+            Log.Info("[spire_dood_custom_card] custom cards: on (applies to the next run)");
             if (CardRegistry.Count == 0)
             {
                 await Confirm(UiText.KeyNoCardsTitle, UiText.KeyNoCardsBody, "GENERIC_POPUP.ok", null);
@@ -110,7 +110,7 @@ internal static class MainMenuToggle
         }
         catch (Exception e)
         {
-            Log.Warn($"[DoodCustomCards] toggle failed: {e.Message}");
+            Log.Warn($"[spire_dood_custom_card] toggle failed: {e.Message}");
         }
         finally
         {
@@ -124,7 +124,7 @@ internal static class MainMenuToggle
         NGenericPopup? popup = NGenericPopup.Create();
         if (popup == null || NModalContainer.Instance == null)
         {
-            Log.Warn("[DoodCustomCards] popup unavailable");
+            Log.Warn("[spire_dood_custom_card] popup unavailable");
             return false;
         }
         NModalContainer.Instance.Add(popup);

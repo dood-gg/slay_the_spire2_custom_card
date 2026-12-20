@@ -5,7 +5,7 @@ using MegaCrit.Sts2.Core.Modding;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.CardPools;
 
-namespace DoodCustomCards;
+namespace spire_dood_custom_card;
 
 /// <summary>
 /// 札ごとに C# の型を作って ModelDb に登録する。
@@ -60,9 +60,9 @@ internal static class CardRegistry
     public static int RegisterAll(IReadOnlyList<CardDef> cards)
     {
         if (cards.Count == 0) return 0;
-        var asmName = new AssemblyName("DoodCustomCards.Generated");
+        var asmName = new AssemblyName("spire_dood_custom_card.Generated");
         var ab = AssemblyBuilder.DefineDynamicAssembly(asmName, AssemblyBuilderAccess.Run);
-        var mb = ab.DefineDynamicModule("DoodCustomCards.Generated");
+        var mb = ab.DefineDynamicModule("spire_dood_custom_card.Generated");
         ConstructorInfo baseCtor = typeof(DoodCardBase).GetConstructor(
             BindingFlags.NonPublic | BindingFlags.Instance, null, new[] { typeof(string) }, null)
             ?? throw new InvalidOperationException("DoodCardBase(string) constructor not found");
@@ -74,7 +74,7 @@ internal static class CardRegistry
             if (ByUid.ContainsKey(def.Uid)) continue;
             try
             {
-                var tb = mb.DefineType("DoodCustomCards.Generated." + def.TypeName,
+                var tb = mb.DefineType("spire_dood_custom_card.Generated." + def.TypeName,
                     TypeAttributes.Public | TypeAttributes.Sealed | TypeAttributes.Class | TypeAttributes.BeforeFieldInit,
                     typeof(DoodCardBase));
                 var ctor = tb.DefineConstructor(
@@ -91,7 +91,7 @@ internal static class CardRegistry
                 ModelId id = ModelDb.GetId(t);
                 if (id.Category != "CARD" || id.Entry != def.Entry)
                 {
-                    Log.Warn($"[DoodCustomCards] unexpected id {id} for {def.TypeName}; skipped");
+                    Log.Warn($"[spire_dood_custom_card] unexpected id {id} for {def.TypeName}; skipped");
                     continue;
                 }
                 ByUid[def.Uid] = def;
@@ -99,7 +99,7 @@ internal static class CardRegistry
             }
             catch (Exception e)
             {
-                Log.Warn($"[DoodCustomCards] card '{def.Name}' ({def.Id}) could not be defined: {e.Message}");
+                Log.Warn($"[spire_dood_custom_card] card '{def.Name}' ({def.Id}) could not be defined: {e.Message}");
             }
         }
         if (created.Count == 0) return 0;
@@ -111,11 +111,11 @@ internal static class CardRegistry
             Assembly runtimeAsm = created[0].Type.Assembly;
             ModManager.AssociateAssemblyWithMod(ModEntry.ModId, runtimeAsm);
             associated = true;
-            Log.Info($"[DoodCustomCards] generated assembly associated with {ModEntry.ModId}: {runtimeAsm.GetName().Name} ({created.Count} types)");
+            Log.Info($"[spire_dood_custom_card] generated assembly associated with {ModEntry.ModId}: {runtimeAsm.GetName().Name} ({created.Count} types)");
         }
         catch (Exception e)
         {
-            Log.Warn($"[DoodCustomCards] AssociateAssemblyWithMod failed; injecting types directly: {e.Message}");
+            Log.Warn($"[spire_dood_custom_card] AssociateAssemblyWithMod failed; injecting types directly: {e.Message}");
         }
 
         // 3. プールへ（紐付けに失敗したときだけ自分で ModelDb.Inject）
@@ -132,10 +132,10 @@ internal static class CardRegistry
             catch (Exception e)
             {
                 ByUid.Remove(def.Uid);
-                Log.Warn($"[DoodCustomCards] card '{def.Name}' ({def.Id}) could not be registered: {e.Message}");
+                Log.Warn($"[spire_dood_custom_card] card '{def.Name}' ({def.Id}) could not be registered: {e.Message}");
             }
         }
-        Log.Info($"[DoodCustomCards] registered {ok}/{cards.Count} cards");
+        Log.Info($"[spire_dood_custom_card] registered {ok}/{cards.Count} cards");
         return ok;
     }
 }

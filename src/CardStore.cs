@@ -2,7 +2,7 @@ using System.Text;
 using System.Text.Json;
 using MegaCrit.Sts2.Core.Logging;
 
-namespace DoodCustomCards;
+namespace spire_dood_custom_card;
 
 /// <summary>
 /// 取り込むカードの束。
@@ -13,19 +13,16 @@ namespace DoodCustomCards;
 ///   キャッシュが無いか古ければ、起動を数秒だけ止めて同期で取り直す（それも失敗したら今回はカード無し）。
 /// - 背景の取り直し（RefreshInBackground）は次回起動のためのキャッシュ更新と、絵の取得だけ。この起動の札は増えない。
 /// - `pinned_ids` の札は束に無くても `GET /custom-cards/:id` で取って足す（公開中で同意があるものだけ API が返す）。
-/// - `local_cards.json`（任意・手で置く。mod は書かない）: API の行と同じ形の配列か `{"cards":[…]}`。束の取り直しで
-///   上書きされず、色ごとの上限にも数えない。同じ id が束にもあれば手元の方を使う。自作の札を手元だけで試す・配る前に確かめるための口。
+/// - **取り込むのは API が返した札だけ**。手元のファイルから札を足す口は持たない
+///   （以前あった `local_cards.json` は 0.2.0 で廃止。置いてあっても読まない）。
 /// </summary>
 internal static class CardStore
 {
     private static List<CardDef> _cards = new();
     public static IReadOnlyList<CardDef> Cards => _cards;
     public static DateTimeOffset? FetchedAt { get; private set; }
-    /// <summary>local_cards.json から読んだ枚数（ログと同意ポップアップの説明用）</summary>
-    public static int LocalCount { get; private set; }
 
     private static string CacheFile => Path.Combine(ModConfig.DataDir, "cards.json");
-    private static string LocalFile => Path.Combine(ModConfig.DataDir, "local_cards.json");
 
     public static void LoadAtStartup()
     {
@@ -41,65 +38,17 @@ internal static class CardStore
                 _cards = cards;
                 FetchedAt = DateTimeOffset.UtcNow;
                 SaveCache(body, pinned);
-                Log.Info($"[DoodCustomCards] pack fetched at startup: {cards.Count} cards (pinned {pinned.Count})");
+                Log.Info($"[spire_dood_custom_card] pack fetched at startup: {cards.Count} cards (pinned {pinned.Count})");
             }
             else if (!loaded)
             {
-                Log.Warn("[DoodCustomCards] no cached pack and the fetch failed; only local_cards.json (if any) this launch");
+                Log.Warn("[spire_dood_custom_card] no cached pack and the fetch failed; no cards this launch");
             }
         }
         else
         {
-            Log.Info($"[DoodCustomCards] using cached pack: {_cards.Count} cards (fetched {FetchedAt:u})");
+            Log.Info($"[spire_dood_custom_card] using cached pack: {_cards.Count} cards (fetched {FetchedAt:u})");
         }
-        _cards = MergeLocal(_cards, LoadLocal());
-    }
-
-    /// <summary>local_cards.json を読む（無ければ空）。形が違う行は飛ばして理由を 1 行書く</summary>
-    private static List<CardDef> LoadLocal()
-    {
-        LocalCount = 0;
-        if (!File.Exists(LocalFile)) return new();
-        var list = new List<CardDef>();
-        try
-        {
-            using var doc = JsonDocument.Parse(File.ReadAllText(LocalFile));
-            JsonElement rows = doc.RootElement;
-            if (rows.ValueKind == JsonValueKind.Object && rows.TryGetProperty("cards", out var inner)) rows = inner;
-            if (rows.ValueKind != JsonValueKind.Array)
-            {
-                Log.Warn("[DoodCustomCards] local_cards.json ignored: expected an array or {\"cards\": [...]}");
-                return list;
-            }
-            int skipped = 0;
-            foreach (var row in rows.EnumerateArray())
-            {
-                var def = CardDef.FromJson(row, out string? why);
-                if (def == null) { skipped++; Log.Warn($"[DoodCustomCards] local_cards.json: a card was skipped ({why})"); continue; }
-                list.Add(def);
-            }
-            LocalCount = list.Count;
-            Log.Info($"[DoodCustomCards] local_cards.json: {list.Count} cards{(skipped > 0 ? $" ({skipped} skipped)" : "")}");
-        }
-        catch (Exception e)
-        {
-            Log.Warn($"[DoodCustomCards] local_cards.json ignored: {e.Message}");
-        }
-        return list;
-    }
-
-    /// <summary>手元の札を束に重ねる。同じ id は手元の方を使い、上限には数えない</summary>
-    private static List<CardDef> MergeLocal(List<CardDef> pack, List<CardDef> local)
-    {
-        if (local.Count == 0) return pack;
-        var byUid = new Dictionary<string, CardDef>();
-        foreach (var d in pack) byUid[d.Uid] = d;
-        foreach (var d in local) byUid[d.Uid] = d;
-        var merged = new List<CardDef>(byUid.Count);
-        var seen = new HashSet<string>();
-        foreach (var d in pack) { if (seen.Add(d.Uid)) merged.Add(byUid[d.Uid]); }
-        foreach (var d in local) { if (seen.Add(d.Uid)) merged.Add(d); }
-        return merged;
     }
 
     /// <summary>次回起動のためのキャッシュ更新と、いまの札の絵の取得。この起動で使う札は変えない。</summary>
@@ -125,16 +74,15 @@ internal static class CardStore
                                 string? one = await DoodApi.GetAsync(DoodApi.CardUrl(id), 15, "pinned card").ConfigureAwait(false);
                                 if (one != null) pinned.Add(one);
                             }
-                            // local_cards.json は触らない（次回起動時にまた重ねる）
                             SaveCache(body, pinned);
-                            Log.Info($"[DoodCustomCards] pack refreshed for next launch: {Select(pack, pinned).Count} cards");
+                            Log.Info($"[spire_dood_custom_card] pack refreshed for next launch: {Select(pack, pinned).Count} cards");
                         }
                     }
                 }
             }
             catch (Exception e)
             {
-                Log.Warn($"[DoodCustomCards] background refresh failed: {e.Message}");
+                Log.Warn($"[spire_dood_custom_card] background refresh failed: {e.Message}");
             }
         });
     }
@@ -169,7 +117,7 @@ internal static class CardStore
         }
         catch (Exception e)
         {
-            Log.Warn($"[DoodCustomCards] cards.json ignored: {e.Message}");
+            Log.Warn($"[spire_dood_custom_card] cards.json ignored: {e.Message}");
             return false;
         }
     }
@@ -189,7 +137,7 @@ internal static class CardStore
         }
         catch (Exception e)
         {
-            Log.Warn($"[DoodCustomCards] cards.json could not be written: {e.Message}");
+            Log.Warn($"[spire_dood_custom_card] cards.json could not be written: {e.Message}");
         }
     }
 
@@ -221,7 +169,7 @@ internal static class CardStore
             foreach (var row in rows.EnumerateArray())
             {
                 var def = CardDef.FromJson(row, out string? why);
-                if (def == null) { skipped++; if (skipped <= 5) Log.Warn($"[DoodCustomCards] card skipped ({why})"); continue; }
+                if (def == null) { skipped++; if (skipped <= 5) Log.Warn($"[spire_dood_custom_card] card skipped ({why})"); continue; }
                 if (!seen.Add(def.Uid)) continue;
                 int n = perColor.GetValueOrDefault(def.CardColor);
                 if (n >= ModConfig.PerColor) continue;
