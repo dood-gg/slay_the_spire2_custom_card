@@ -3,7 +3,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 
-namespace spire_dood_custom_card;
+namespace slay_the_spire2_custom_card;
 
 /// <summary>
 /// データで動くカードの基底。札ごとの型（CardRegistry が Emit で作る）はこれを継承し、コンストラクタで uid を渡すだけ。

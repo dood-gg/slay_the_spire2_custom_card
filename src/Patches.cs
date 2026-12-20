@@ -6,7 +6,7 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes.Screens.MainMenu;
 using MegaCrit.Sts2.Core.Runs;
 
-namespace spire_dood_custom_card;
+namespace slay_the_spire2_custom_card;
 
 /// <summary>
 /// 文言の差し込み。LocManager は言語を読むたびに新しいテーブルの辞書を作って SetLanguageInternal に渡すので、
@@ -24,7 +24,7 @@ internal static class LocPatch
         }
         catch (Exception e)
         {
-            Log.Warn($"[spire_dood_custom_card] loc merge failed for {language}: {e.Message}");
+            Log.Warn($"[slay_the_spire2_custom_card] loc merge failed for {language}: {e.Message}");
         }
     }
 }
@@ -98,7 +98,7 @@ internal static class MainMenuPatch
         }
         catch (Exception e)
         {
-            Log.Warn($"[spire_dood_custom_card] main menu button failed: {e.Message}");
+            Log.Warn($"[slay_the_spire2_custom_card] main menu button failed: {e.Message}");
         }
     }
 }

@@ -1,6 +1,6 @@
-# spire_dood_custom_card
+# slay_the_spire2_custom_card
 
-Source of **spire_dood_custom_card**, an unofficial mod for **Slay the Spire 2** that adds cards made by
+Source of **slay_the_spire2_custom_card**, an unofficial mod for **Slay the Spire 2** that adds cards made by
 players with the [dood.gg Card Maker](https://dood.gg/en/slay-the-spire-2/card-maker/) to the game's
 card reward pools.
 
@@ -23,8 +23,8 @@ Download page (built zip + checksums): <https://dood.gg/en/slay-the-spire-2/mod/
   you switch it on you are asked to confirm. The switch applies to runs you **start** afterwards, and
   each run remembers what it was started with — loading an older save does not change that run.
 - **Does not spoil your statistics.** A run started with custom cards **on** is marked as modded:
-  [dood Pick Log](https://dood.gg/en/slay-the-spire-2/mod/) 0.13.0+ reads `current_run.json` written by
-  this mod and does not upload it. A run started with custom cards **off** is an unmodified run and is
+  [dood Pick Log](https://dood.gg/en/slay-the-spire-2/mod/) 0.13.1+ reads `current_run.json` written by
+  this mod and does not upload it (0.13.0 only knew the old mod id, so pair 0.2.0 with 0.13.1 or later). A run started with custom cards **off** is an unmodified run and is
   uploaded as before.
 - **Shows them in the compendium.** Loaded custom cards are always listed under their character in the
   card library, whether the switch is on or off.
@@ -57,8 +57,8 @@ ranks above them and pushes them out of the per-colour slots.
 
 ## Install
 
-Extract the zip over the game folder so you get `mods\spire_dood_custom_card\spire_dood_custom_card.dll` and
-`spire_dood_custom_card.json`, start the game, enable **spire_dood_custom_card** under *Mods*, and restart when asked.
+Extract the zip over the game folder so you get `mods\slay_the_spire2_custom_card\slay_the_spire2_custom_card.dll` and
+`slay_the_spire2_custom_card.json`, start the game, enable **slay_the_spire2_custom_card** under *Mods*, and restart when asked.
 Requires game version 0.115.0 or later.
 
 The first launch has no cached pack yet, so cards appear from the **second** launch
@@ -122,8 +122,8 @@ MIT licensed (see `LICENSE`). Slay the Spire 2 is a trademark of Mega Crit Games
 
 ## 日本語
 
-**spire_dood_custom_card** は、Slay the Spire 2 の非公式 mod のソースです。
-[dood.gg のカード作成キット](https://dood.gg/ja/%E3%82%B9%E3%83%AC%E3%82%A4%E3%82%B6%E3%82%B9%E3%83%91%E3%82%A4%E3%82%A22/%E3%82%AB%E3%83%BC%E3%83%89%E4%BD%9C%E6%88%90/)
+**slay_the_spire2_custom_card** は、Slay the Spire 2 の非公式 mod のソースです。
+[dood.gg のカードメーカー](https://dood.gg/ja/%E3%82%B9%E3%83%AC%E3%82%A4%E3%82%B6%E3%82%B9%E3%83%91%E3%82%A4%E3%82%A22/%E3%82%AB%E3%83%BC%E3%83%89%E3%83%A1%E3%83%BC%E3%82%AB%E3%83%BC/)
 で作られ、作者が配布に同意したカードを、ゲームのカード報酬プールに混ぜます。
 Mega Crit Games とは無関係です。配布物（zip とチェックサム）は
 [mod のページ](https://dood.gg/ja/%E3%82%B9%E3%83%AC%E3%82%A4%E3%82%B6%E3%82%B9%E3%83%91%E3%82%A4%E3%82%A22/mod/)にあります。
@@ -134,8 +134,8 @@ Mega Crit Games とは無関係です。配布物（zip とチェックサム）
 - **束の大きさ**: 色ごと 12 枚・全体 100 枚まで、いいねの多い順。`pinned_ids` で特定のカードを必ず入れられます。
 - **既定はオフ・ラン単位**: メインメニューの「カスタムカード: オフ / オン」で切り替え（初回は確認が出ます）。
   切り替えは**次に始めるラン**から効き、各ランは始めたときの状態を覚えています。
-- **統計を汚さない**: カスタムカードを**オン**で始めたランは改変扱いになり、dood Pick Log 0.13.0 以降が
-  `current_run.json` を読んで送信しません。**オフ**で始めたランは通常のランとして今までどおり送られます。
+- **統計を汚さない**: カスタムカードを**オン**で始めたランは改変扱いになり、dood Pick Log 0.13.1 以降が
+  `current_run.json` を読んで送信しません（0.13.0 は旧 mod 名しか知らないので、0.2.0 とは 0.13.1 以降を組みます）。**オフ**で始めたランは通常のランとして今までどおり送られます。
 - **図鑑に出る**: 読み込んだカードは、オン・オフにかかわらず図鑑のそのキャラクターの並びに出ます。
 - **5 言語**: 本文は効果テンプレからゲームと同じ言い回しで組みます（jpn / eng / kor / zhs / zht。他は英語）。
   数はゲームの `DynamicVar` なので、強化の差分色も筋力・脆弱を含めた予告値もゲームが計算します。
@@ -159,6 +159,6 @@ Mega Crit Games とは無関係です。配布物（zip とチェックサム）
 5 枚とも投稿者は **dood**、言語は日本語で、mod での配布に同意済みです（表示は遊ぶ人の言語になります）。
 いいねは 0 なので、利用者が投稿していいねの付いたカードが出てくれば、色ごとの枠から押し出されます。
 
-導入は zip をゲームのフォルダに展開（`mods\spire_dood_custom_card\`）→ *Mods* で有効化 → 再起動。
+導入は zip をゲームのフォルダに展開（`mods\slay_the_spire2_custom_card\`）→ *Mods* で有効化 → 再起動。
 **初回の起動には束のキャッシュが無いので、カードは 2 回目の起動から出ます**（型はゲームの初期化中にしか作れないため）。
 手元のファイル・仕組み・制限・ビルド方法は上の英語の節と同じです。

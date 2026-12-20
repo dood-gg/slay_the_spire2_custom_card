@@ -1,7 +1,7 @@
 using Godot;
 using MegaCrit.Sts2.Core.Logging;
 
-namespace spire_dood_custom_card;
+namespace slay_the_spire2_custom_card;
 
 /// <summary>
 /// 券面の絵。dood.gg にアップロードされた画像（WebP / PNG / JPEG。枠に合わせて 500×380 に切ってある）を
@@ -40,7 +40,7 @@ internal static class ArtCache
             Error err = LoadImage(img, bytes);
             if (err != Error.Ok || img.IsEmpty())
             {
-                Log.Warn($"[spire_dood_custom_card] art for {def.Uid} could not be decoded ({err})");
+                Log.Warn($"[slay_the_spire2_custom_card] art for {def.Uid} could not be decoded ({err})");
                 lock (dict) dict[def.Uid] = null;
                 return false;
             }
@@ -59,7 +59,7 @@ internal static class ArtCache
         }
         catch (Exception e)
         {
-            Log.Warn($"[spire_dood_custom_card] art for {def.Uid} failed: {e.Message}");
+            Log.Warn($"[slay_the_spire2_custom_card] art for {def.Uid} failed: {e.Message}");
             lock (dict) dict[def.Uid] = null;
             return false;
         }
@@ -96,9 +96,9 @@ internal static class ArtCache
             }
             catch (Exception e)
             {
-                Log.Warn($"[spire_dood_custom_card] art download failed for {d.Uid}: {e.Message}");
+                Log.Warn($"[slay_the_spire2_custom_card] art download failed for {d.Uid}: {e.Message}");
             }
         }
-        if (got > 0) Log.Info($"[spire_dood_custom_card] downloaded art for {got} cards");
+        if (got > 0) Log.Info($"[slay_the_spire2_custom_card] downloaded art for {got} cards");
     }
 }

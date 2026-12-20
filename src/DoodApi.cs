@@ -1,6 +1,6 @@
 using MegaCrit.Sts2.Core.Logging;
 
-namespace spire_dood_custom_card;
+namespace slay_the_spire2_custom_card;
 
 /// <summary>
 /// dood.gg の API との通信。
@@ -22,7 +22,7 @@ internal static class DoodApi
         var http = new System.Net.Http.HttpClient(handler) { Timeout = TimeSpan.FromSeconds(timeoutSeconds) };
         http.DefaultRequestHeaders.TryAddWithoutValidation(
             "User-Agent",
-            $"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) spire_dood_custom_card/{ModEntry.Version} Chrome/130.0 Safari/537.36");
+            $"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) slay_the_spire2_custom_card/{ModEntry.Version} Chrome/130.0 Safari/537.36");
         http.DefaultRequestHeaders.TryAddWithoutValidation("Accept", "application/json");
         return http;
     }
@@ -36,7 +36,7 @@ internal static class DoodApi
         }
         catch (Exception e)
         {
-            Log.Warn($"[spire_dood_custom_card] {what} failed: {e.Message}");
+            Log.Warn($"[slay_the_spire2_custom_card] {what} failed: {e.Message}");
             return null;
         }
     }
@@ -47,7 +47,7 @@ internal static class DoodApi
         using var res = await http.GetAsync(url).ConfigureAwait(false);
         if (!res.IsSuccessStatusCode)
         {
-            Log.Warn($"[spire_dood_custom_card] {what} HTTP {(int)res.StatusCode}");
+            Log.Warn($"[slay_the_spire2_custom_card] {what} HTTP {(int)res.StatusCode}");
             return null;
         }
         return await res.Content.ReadAsStringAsync().ConfigureAwait(false);

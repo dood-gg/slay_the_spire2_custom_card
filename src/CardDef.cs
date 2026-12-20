@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.RegularExpressions;
 
-namespace spire_dood_custom_card;
+namespace slay_the_spire2_custom_card;
 
 /// <summary>効果テンプレの 1 件（サイトの card.effects[]。kind と欄の値、強化後の値）。</summary>
 internal sealed class EffectDef

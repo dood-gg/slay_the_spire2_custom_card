@@ -4,7 +4,7 @@ using HarmonyLib;
 using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Runs;
 
-namespace spire_dood_custom_card;
+namespace slay_the_spire2_custom_card;
 
 /// <summary>
 /// 「このランにカスタムカードを混ぜるか」の門。
@@ -63,17 +63,17 @@ internal static class RunGate
             {
                 bool? recorded = Lookup(startTime);
                 active = recorded ?? DeckHasCustomCards(rm);
-                if (recorded == null) Log.Info($"[spire_dood_custom_card] resumed run {startTime} had no record; deck scan → custom_cards={active}");
+                if (recorded == null) Log.Info($"[slay_the_spire2_custom_card] resumed run {startTime} had no record; deck scan → custom_cards={active}");
             }
             _activeForRun = active;
             _runStartTime = startTime;
             Save(startTime, active);
             WriteCurrent(startTime, active);
-            Log.Info($"[spire_dood_custom_card] run {startTime} {(isNew ? "started" : "resumed")}: custom_cards={active}");
+            Log.Info($"[slay_the_spire2_custom_card] run {startTime} {(isNew ? "started" : "resumed")}: custom_cards={active}");
         }
         catch (Exception e)
         {
-            Log.Warn($"[spire_dood_custom_card] run gate failed: {e.Message}");
+            Log.Warn($"[slay_the_spire2_custom_card] run gate failed: {e.Message}");
         }
     }
 
@@ -131,7 +131,7 @@ internal static class RunGate
         }
         catch (Exception e)
         {
-            Log.Warn($"[spire_dood_custom_card] runs.json could not be written: {e.Message}");
+            Log.Warn($"[slay_the_spire2_custom_card] runs.json could not be written: {e.Message}");
         }
     }
 
@@ -152,7 +152,7 @@ internal static class RunGate
         }
         catch (Exception e)
         {
-            Log.Warn($"[spire_dood_custom_card] current_run.json could not be written: {e.Message}");
+            Log.Warn($"[slay_the_spire2_custom_card] current_run.json could not be written: {e.Message}");
         }
     }
 }

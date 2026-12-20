@@ -10,8 +10,8 @@
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <AssemblyName>spire_dood_custom_card</AssemblyName>
-    <RootNamespace>spire_dood_custom_card</RootNamespace>
+    <AssemblyName>slay_the_spire2_custom_card</AssemblyName>
+    <RootNamespace>slay_the_spire2_custom_card</RootNamespace>
     <Version>0.2.0</Version>
 
     <!-- mods/ 配下の *.json はすべてマニフェストと見なされるので deps.json / runtimeconfig.json を出さない -->
