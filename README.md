@@ -36,6 +36,25 @@ Download page (built zip + checksums): <https://dood.gg/en/slay-the-spire-2/mod/
 - **Uploads nothing.** The only traffic is fetching the card pack and the card art.
   `{"fetch": false}` in `config.json` stops all network access and the mod runs from its cache.
 
+## Cards in the pack
+
+The pack is live data, so this is a snapshot — taken 2026-12-21 from
+`GET https://api.dood.gg/custom-cards/pack?game=slay-the-spire-2`. Call that URL for the current list.
+Right now it holds the five seed cards dood.gg made, one per character. Values in brackets are the
+upgraded ones; the in-game wording is composed by the mod from the game's own effect templates.
+
+| Character | Card | Type | Rarity | Cost | Effect | Art |
+|---|---|---|---|---|---|---|
+| Ironclad | 鉄拳二打 | Attack | Common | 1 | Deal 5 (7) damage twice to one enemy | yes |
+| Silent | 仕込み毒 | Skill | Common | 1 | Apply 3 (5) Poison to one enemy, draw 1 card | yes |
+| Defect | 集束障壁 | Skill | Uncommon | 1 | Gain 8 (11) Block and 1 Focus | yes |
+| Necrobinder | 死霊の渦 | Attack | Uncommon | 2 | Deal 6 (9) damage to all enemies, lose 3 HP. Exhaust | yes |
+| Regent | 王の号令 | Power | Uncommon | 1 | Gain 2 (3) Strength | yes |
+
+All five were posted by **dood** with the mod-distribution box ticked, in Japanese; the mod shows each
+one in the player's own language. They carry no votes, so anything the community publishes and likes
+ranks above them and pushes them out of the per-colour slots.
+
 ## Install
 
 Extract the zip over the game folder so you get `mods\spire_dood_custom_card\spire_dood_custom_card.dll` and
@@ -121,6 +140,24 @@ Mega Crit Games とは無関係です。配布物（zip とチェックサム）
 - **5 言語**: 本文は効果テンプレからゲームと同じ言い回しで組みます（jpn / eng / kor / zhs / zht。他は英語）。
   数はゲームの `DynamicVar` なので、強化の差分色も筋力・脆弱を含めた予告値もゲームが計算します。
 - **送信はしません**: 通信はカードの束と絵の取得だけ。`config.json` の `{"fetch": false}` で通信を止められます。
+
+### いま配られているカード
+
+束は生きたデータなので、これは 2026-12-21 時点の写しです（取得元は
+`GET https://api.dood.gg/custom-cards/pack?game=slay-the-spire-2`。最新はこの URL で引けます）。
+いまは dood.gg が用意した 5 枚（5 キャラに 1 枚ずつ）だけです。括弧は強化後の値で、
+ゲーム内の文面は mod がゲーム本体の効果テンプレから組みます。
+
+| キャラクター | カード | 種類 | レアリティ | コスト | 効果 | 絵 |
+|---|---|---|---|---|---|---|
+| アイアンクラッド | 鉄拳二打 | アタック | コモン | 1 | 敵 1 体に 5（7）ダメージを 2 回 | あり |
+| サイレント | 仕込み毒 | スキル | コモン | 1 | 敵 1 体に毒 3（5）、1 ドロー | あり |
+| ディフェクト | 集束障壁 | スキル | アンコモン | 1 | ブロック 8（11）、集中力 1 | あり |
+| ネクロバインダー | 死霊の渦 | アタック | アンコモン | 2 | 敵全体に 6（9）ダメージ、体力を 3 失う。消滅 | あり |
+| リージェント | 王の号令 | パワー | アンコモン | 1 | 筋力 2（3） | あり |
+
+5 枚とも投稿者は **dood**、言語は日本語で、mod での配布に同意済みです（表示は遊ぶ人の言語になります）。
+いいねは 0 なので、利用者が投稿していいねの付いたカードが出てくれば、色ごとの枠から押し出されます。
 
 導入は zip をゲームのフォルダに展開（`mods\spire_dood_custom_card\`）→ *Mods* で有効化 → 再起動。
 **初回の起動には束のキャッシュが無いので、カードは 2 回目の起動から出ます**（型はゲームの初期化中にしか作れないため）。
