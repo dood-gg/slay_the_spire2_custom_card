@@ -7,6 +7,12 @@ card reward pools.
 Not affiliated with, endorsed by, or associated with Mega Crit Games.
 Download page (built zip + checksums): <https://dood.gg/en/slay-the-spire-2/mod/>
 
+![The Slay the Spire 2 card compendium with the mod installed: cards made in the dood.gg Card Maker
+sit alongside the official ones, under the character they were made for.](docs/card-library.webp)
+
+*The in-game card compendium with the mod installed. Player-made cards (the ones with flat, generated
+art) are listed next to the official cards, under the character they were made for. Japanese UI.*
+
 ## What it does
 
 - **Brings community cards into a run.** At startup the mod downloads a pack of player-made cards
@@ -190,6 +196,12 @@ MIT licensed (see `LICENSE`). Slay the Spire 2 is a trademark of Mega Crit Games
 で作られ、作者が配布に同意したカードを、ゲームのカード報酬プールに混ぜます。
 Mega Crit Games とは無関係です。配布物（zip とチェックサム）は
 [mod のページ](https://dood.gg/ja/%E3%82%B9%E3%83%AC%E3%82%A4%E3%82%B6%E3%82%B9%E3%83%91%E3%82%A4%E3%82%A22/mod/)にあります。
+
+![mod を入れたスレイザスパイア2 の図鑑。公式のカードに混ざって、dood.gg のカードメーカーで作られた札が、
+作ったときに選んだキャラクターの並びに出ている画面](docs/card-library.webp)
+
+*mod を入れたゲームの図鑑（カード一覧）。公式のカードに混ざって、カードメーカーで作られた札（平らな生成画のもの）が
+同じキャラクターの並びに出ます。*
 
 - **何をするか**: 起動時にカードの束を取り、1 枚ずつ本物のカードにします。報酬・店・変化・戦闘中の生成に、
   その色（キャラクター）のカードとして出ます。初期の束には dood.gg のサンプル 35 枚（5 キャラに 7 枚ずつ）が入っています。
