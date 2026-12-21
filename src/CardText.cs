@@ -156,13 +156,16 @@ internal static class CardText
         return (code - 0xAC00) % 28 == 0 ? without : withBatchim;
     }
 
-    /// <summary>SmartFormat の { } と BBCode の [ ] を全角に逃がす（自由入力をそのまま書式に通さない）。改行は 1 つに</summary>
+    /// <summary>
+    /// SmartFormat の `{ }` と逃がし文字 `\`、BBCode の `[ ]` を全角にする（自由入力をそのまま書式に通さない）。改行は 1 つに。
+    /// `\` を残すと `C:\Users` や顔文字がそのまま解析に回る（ゲーム本体の文字列表 723 枚 × 4 言語に `\` は 1 件も無い）。
+    /// </summary>
     public static string Sanitize(string s)
     {
         var sb = new StringBuilder(s.Length);
         foreach (char ch in s)
         {
-            sb.Append(ch switch { '{' => '｛', '}' => '｝', '[' => '［', ']' => '］', '\r' => ' ', _ => ch });
+            sb.Append(ch switch { '{' => '｛', '}' => '｝', '[' => '［', ']' => '］', '\\' => '＼', '\r' => ' ', _ => ch });
         }
         return sb.ToString().Trim();
     }

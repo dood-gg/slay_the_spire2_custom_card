@@ -54,11 +54,20 @@ internal static class DoodApi
         return await res.Content.ReadAsStringAsync().ConfigureAwait(false);
     }
 
+    /// <summary>
+    /// 絵として落としてよい URL。サイトの `POST /media` が置いた
+    /// `https://…/uploads/images/&lt;sha256 32 桁&gt;.&lt;ext&gt;` だけ（API の cleanArtUrl と同じ形）。
+    /// 旧 presigned 経路のキー（`&lt;時刻&gt;_&lt;uid&gt;_&lt;名前&gt;`）は**バイト列がサイトの API を通らず寸法を見ていない**ので外す。
+    /// 手で置いた cards.json からそちらを指して、数 KB の巨大画像を復号させられるのを防ぐ。
+    /// </summary>
+    private static readonly System.Text.RegularExpressions.Regex ArtPathRe =
+        new(@"/uploads/images/[0-9a-f]{32}\.(?:png|jpg|gif|webp|avif)$", System.Text.RegularExpressions.RegexOptions.Compiled);
+
     public static bool IsAllowedArtUrl(string url)
     {
         if (!Uri.TryCreate(url, UriKind.Absolute, out var u)) return false;
         if (!string.Equals(u.Scheme, "https", StringComparison.OrdinalIgnoreCase)) return false;
-        return u.AbsolutePath.Contains("/uploads/images/", StringComparison.Ordinal);
+        return ArtPathRe.IsMatch(u.AbsolutePath);
     }
 
     /// <summary>絵を落とす（12MB まで）。許可されない URL・失敗は null。</summary>

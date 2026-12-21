@@ -125,8 +125,19 @@ internal sealed class EffectPlan
             return n == 1 ? baseName : baseName + n;
         }
 
+        // Curse / Status は下で Target を None に固定するので、敵を狙う効果は噛み合わない
+        // （apply は対象 0 体で何も起きないのに券面には文が出る。damage は対象の指定が無いので敵全体に当たる）。
+        // ここで落とせば本文にも出ないので券面とゲームが食い違わない。サイトの API も 2026-12-21 から
+        // この組み合わせを断るが、配布済みの札と手で置いた cards.json のために受け側でも見る。
+        bool noEnemyTarget = p.Type is CardType.Curse or CardType.Status;
+
         foreach (var e in d.Effects)
         {
+            if (noEnemyTarget && e.Kind is "damage" or "apply")
+            {
+                Log.Warn($"[slay_the_spire2_custom_card] '{d.Name}': {e.Kind} on a {p.Type} card has no target; effect skipped");
+                continue;
+            }
             var s = new Step { Kind = e.Kind, All = e.Str("target", "enemy") == "all", Base = Math.Max(0, e.Int("n", 1)), Up = e.UpInt("n") };
             switch (e.Kind)
             {
