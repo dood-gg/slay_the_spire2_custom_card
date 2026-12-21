@@ -7,6 +7,12 @@ card reward pools.
 Not affiliated with, endorsed by, or associated with Mega Crit Games.
 Download page (built zip + checksums): <https://dood.gg/en/slay-the-spire-2/mod/>
 
+![A Slay the Spire 2 card reward screen: a card made in the dood.gg Original Card Maker is offered in the
+middle, between the official Armaments and Body Slam.](docs/card-reward.webp)
+
+*A card reward during an actual run. The middle card was made in the Original Card Maker; the ones on either
+side, Armaments and Body Slam, are official. Rewards are random, so one will not show up every time. Japanese UI.*
+
 ![The Slay the Spire 2 card compendium with the mod installed: cards made in the dood.gg Original Card
 Maker sit alongside the official ones, under the character they were made for.](docs/card-library.webp)
 
@@ -206,6 +212,12 @@ MIT licensed (see `LICENSE`). Slay the Spire 2 is a trademark of Mega Crit Games
 で作られ、作者が配布に同意したカードを、ゲームのカード報酬プールに混ぜます。
 Mega Crit Games とは無関係です。配布物（zip とチェックサム）は
 [mod のページ](https://dood.gg/ja/%E3%82%B9%E3%83%AC%E3%82%A4%E3%82%B6%E3%82%B9%E3%83%91%E3%82%A4%E3%82%A22/mod/)にあります。
+
+![スレイザスパイア2 のカード報酬画面。公式の「武装」と「ボディスラム」の間に、
+オリジナルカードメーカーで作られた「血煙の一撃」が並んでいる](docs/card-reward.webp)
+
+*実際のランのカード報酬画面。中央の「血煙の一撃」がオリジナルカードメーカーで作られたカードで、左右の「武装」「ボディスラム」は
+公式のカードです。報酬は抽選なので、毎回出るわけではありません。*
 
 ![mod を入れたスレイザスパイア2 の図鑑。公式のカードに混ざって、dood.gg のオリジナルカードメーカーで作られた札が、
 作ったときに選んだキャラクターの並びに出ている画面](docs/card-library.webp)
