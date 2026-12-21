@@ -2,7 +2,7 @@ using System.Text;
 using System.Text.Json;
 using MegaCrit.Sts2.Core.Logging;
 
-namespace slay_the_spire2_custom_card;
+namespace slay_the_spire2_original_card_maker;
 
 /// <summary>
 /// 取り込むカードの束。
@@ -38,16 +38,16 @@ internal static class CardStore
                 _cards = cards;
                 FetchedAt = DateTimeOffset.UtcNow;
                 SaveCache(body, pinned);
-                Log.Info($"[slay_the_spire2_custom_card] pack fetched at startup: {cards.Count} cards (pinned {pinned.Count})");
+                Log.Info($"[slay_the_spire2_original_card_maker] pack fetched at startup: {cards.Count} cards (pinned {pinned.Count})");
             }
             else if (!loaded)
             {
-                Log.Warn("[slay_the_spire2_custom_card] no cached pack and the fetch failed; no cards this launch");
+                Log.Warn("[slay_the_spire2_original_card_maker] no cached pack and the fetch failed; no cards this launch");
             }
         }
         else
         {
-            Log.Info($"[slay_the_spire2_custom_card] using cached pack: {_cards.Count} cards (fetched {FetchedAt:u})");
+            Log.Info($"[slay_the_spire2_original_card_maker] using cached pack: {_cards.Count} cards (fetched {FetchedAt:u})");
         }
     }
 
@@ -75,14 +75,14 @@ internal static class CardStore
                                 if (one != null) pinned.Add(one);
                             }
                             SaveCache(body, pinned);
-                            Log.Info($"[slay_the_spire2_custom_card] pack refreshed for next launch: {Select(pack, pinned).Count} cards");
+                            Log.Info($"[slay_the_spire2_original_card_maker] pack refreshed for next launch: {Select(pack, pinned).Count} cards");
                         }
                     }
                 }
             }
             catch (Exception e)
             {
-                Log.Warn($"[slay_the_spire2_custom_card] background refresh failed: {e.Message}");
+                Log.Warn($"[slay_the_spire2_original_card_maker] background refresh failed: {e.Message}");
             }
         });
     }
@@ -117,7 +117,7 @@ internal static class CardStore
         }
         catch (Exception e)
         {
-            Log.Warn($"[slay_the_spire2_custom_card] cards.json ignored: {e.Message}");
+            Log.Warn($"[slay_the_spire2_original_card_maker] cards.json ignored: {e.Message}");
             return false;
         }
     }
@@ -137,7 +137,7 @@ internal static class CardStore
         }
         catch (Exception e)
         {
-            Log.Warn($"[slay_the_spire2_custom_card] cards.json could not be written: {e.Message}");
+            Log.Warn($"[slay_the_spire2_original_card_maker] cards.json could not be written: {e.Message}");
         }
     }
 
@@ -169,7 +169,7 @@ internal static class CardStore
             foreach (var row in rows.EnumerateArray())
             {
                 var def = CardDef.FromJson(row, out string? why);
-                if (def == null) { skipped++; if (skipped <= 5) Log.Warn($"[slay_the_spire2_custom_card] card skipped ({why})"); continue; }
+                if (def == null) { skipped++; if (skipped <= 5) Log.Warn($"[slay_the_spire2_original_card_maker] card skipped ({why})"); continue; }
                 if (!seen.Add(def.Uid)) continue;
                 int n = perColor.GetValueOrDefault(def.CardColor);
                 if (n >= ModConfig.PerColor) continue;

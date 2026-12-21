@@ -15,7 +15,7 @@
     <TargetFramework>net9.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <RootNamespace>slay_the_spire2_custom_card</RootNamespace>
+    <RootNamespace>slay_the_spire2_original_card_maker</RootNamespace>
     <AssemblyName>CardDefCheck</AssemblyName>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
   </PropertyGroup>

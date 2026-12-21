@@ -1,5 +1,5 @@
 using System.Text.Json;
-using slay_the_spire2_custom_card;
+using slay_the_spire2_original_card_maker;
 
 int failed = 0;
 void Log(bool ok, string name, string extra = "")

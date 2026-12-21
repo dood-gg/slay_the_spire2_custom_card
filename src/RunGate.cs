@@ -4,18 +4,18 @@ using HarmonyLib;
 using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Runs;
 
-namespace slay_the_spire2_custom_card;
+namespace slay_the_spire2_original_card_maker;
 
 /// <summary>
-/// 「このランにカスタムカードを混ぜるか」の門。
+/// 「このランにオリジナルカードを混ぜるか」の門。
 ///
 /// - 新しいランは、始めた瞬間のメインメニューの設定（ModConfig.Enabled）で決まり、以後そのランでは変わらない。
 /// - 続きから再開したランは、始めたときの値を `runs.json`（開始時刻 → true/false）から引く。記録が無い（mod を入れる前に始めた）なら
-///   デッキにカスタムカードがあれば true、無ければ false。
+///   デッキにオリジナルカードがあれば true、無ければ false。
 /// - 判定の起点は RunManager.InitializeShared（新規も再開も通る。numReloads == 0 && runTime == 0 なら新規）。
 ///   SetUpSaved* は async で最初の await の後に InitializeShared へ来るので、そちらに Postfix を当てても開始時刻が取れない。
-/// - 結果は `current_run.json` にも書く。dood Pick Log がランを送るときに読み、カスタムカード無しのランだけを統計へ送る
-///   （この mod は affects_gameplay: true なので、そのままだと Pick Log はすべてのランを改変ありとして送らない）。
+/// - 結果は `current_run.json` にも書く。slay_the_spire2_pick_assist がランを送るときに読み、オリジナルカード無しのランだけを統計へ送る
+///   （この mod は affects_gameplay: true なので、そのままだと pick_assist はすべてのランを改変ありとして送らない）。
 /// </summary>
 internal static class RunGate
 {
@@ -34,7 +34,7 @@ internal static class RunGate
     private static string RunsFile => Path.Combine(ModConfig.DataDir, "runs.json");
     private static string CurrentRunFile => Path.Combine(ModConfig.DataDir, "current_run.json");
 
-    /// <summary>いま報酬プールにカスタムカードを混ぜるか。ラン中はそのランの値、メニューではいまの設定。</summary>
+    /// <summary>いま報酬プールにオリジナルカードを混ぜるか。ラン中はそのランの値、メニューではいまの設定。</summary>
     public static bool CustomCardsActive
     {
         get
@@ -63,17 +63,17 @@ internal static class RunGate
             {
                 bool? recorded = Lookup(startTime);
                 active = recorded ?? DeckHasCustomCards(rm);
-                if (recorded == null) Log.Info($"[slay_the_spire2_custom_card] resumed run {startTime} had no record; deck scan → custom_cards={active}");
+                if (recorded == null) Log.Info($"[slay_the_spire2_original_card_maker] resumed run {startTime} had no record; deck scan → custom_cards={active}");
             }
             _activeForRun = active;
             _runStartTime = startTime;
             Save(startTime, active);
             WriteCurrent(startTime, active);
-            Log.Info($"[slay_the_spire2_custom_card] run {startTime} {(isNew ? "started" : "resumed")}: custom_cards={active}");
+            Log.Info($"[slay_the_spire2_original_card_maker] run {startTime} {(isNew ? "started" : "resumed")}: custom_cards={active}");
         }
         catch (Exception e)
         {
-            Log.Warn($"[slay_the_spire2_custom_card] run gate failed: {e.Message}");
+            Log.Warn($"[slay_the_spire2_original_card_maker] run gate failed: {e.Message}");
         }
     }
 
@@ -131,7 +131,7 @@ internal static class RunGate
         }
         catch (Exception e)
         {
-            Log.Warn($"[slay_the_spire2_custom_card] runs.json could not be written: {e.Message}");
+            Log.Warn($"[slay_the_spire2_original_card_maker] runs.json could not be written: {e.Message}");
         }
     }
 
@@ -152,7 +152,7 @@ internal static class RunGate
         }
         catch (Exception e)
         {
-            Log.Warn($"[slay_the_spire2_custom_card] current_run.json could not be written: {e.Message}");
+            Log.Warn($"[slay_the_spire2_original_card_maker] current_run.json could not be written: {e.Message}");
         }
     }
 }

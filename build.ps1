@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-  slay_the_spire2_custom_card mod をビルドし、dist\mods\slay_the_spire2_custom_card に配置する。-Install でゲームの mods\ にもコピーする。
+  slay_the_spire2_original_card_maker mod をビルドし、dist\mods\slay_the_spire2_original_card_maker に配置する。-Install でゲームの mods\ にもコピーする。
 
 .EXAMPLE
   .\build.ps1 -Dotnet C:\path\to\dotnet\dotnet.exe
@@ -17,10 +17,10 @@ $root = $PSScriptRoot
 $env:DOTNET_CLI_TELEMETRY_OPTOUT = "1"
 $env:DOTNET_NOLOGO = "1"
 
-& $Dotnet build (Join-Path $root "slay_the_spire2_custom_card.csproj") -c Release "-p:GameDir=$GameDir" -nologo
+& $Dotnet build (Join-Path $root "slay_the_spire2_original_card_maker.csproj") -c Release "-p:GameDir=$GameDir" -nologo
 if ($LASTEXITCODE -ne 0) { throw "build failed ($LASTEXITCODE)" }
 
-$dll = Join-Path $root "bin\Release\slay_the_spire2_custom_card.dll"
+$dll = Join-Path $root "bin\Release\slay_the_spire2_original_card_maker.dll"
 if (-not (Test-Path $dll)) { throw "DLL not found: $dll" }
 
 # **dist\mods ごと作り直す。** $stage だけ消すと、改名したときに旧名の staging が隣に残り、
@@ -28,16 +28,16 @@ if (-not (Test-Path $dll)) { throw "DLL not found: $dll" }
 # spire_dood_custom_card の残骸で踏みかけた）。
 $modsRoot = Join-Path $root "dist\mods"
 if (Test-Path $modsRoot) { Remove-Item -Recurse -Force $modsRoot }
-$stage = Join-Path $modsRoot "slay_the_spire2_custom_card"
+$stage = Join-Path $modsRoot "slay_the_spire2_original_card_maker"
 New-Item -ItemType Directory -Force $stage | Out-Null
 Copy-Item $dll $stage
-Copy-Item (Join-Path $root "slay_the_spire2_custom_card.json") $stage
+Copy-Item (Join-Path $root "slay_the_spire2_original_card_maker.json") $stage
 
 Write-Host "staged:"
 Get-ChildItem $stage | ForEach-Object { Write-Host ("  {0,10} bytes  {1}" -f $_.Length, $_.Name) }
 
 if ($Install) {
-    $dest = Join-Path $GameDir "mods\slay_the_spire2_custom_card"
+    $dest = Join-Path $GameDir "mods\slay_the_spire2_original_card_maker"
     New-Item -ItemType Directory -Force $dest | Out-Null
     Copy-Item (Join-Path $stage "*") $dest -Force
     Write-Host "installed to: $dest"

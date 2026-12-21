@@ -2,7 +2,7 @@ using HarmonyLib;
 using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Modding;
 
-namespace slay_the_spire2_custom_card;
+namespace slay_the_spire2_original_card_maker;
 
 /// <summary>
 /// mod の入口。ゲームの mod ローダーが <see cref="ModInitializerAttribute"/> の付いた型を探し、指定した静的メソッドを呼ぶ。
@@ -17,9 +17,9 @@ namespace slay_the_spire2_custom_card;
 [ModInitializer(nameof(Initialize))]
 public static class ModEntry
 {
-    public const string ModId = "slay_the_spire2_custom_card";
+    public const string ModId = "slay_the_spire2_original_card_maker";
     public const string HarmonyId = "gg.dood.sts2.customcards";
-    public const string Version = "0.2.1";
+    public const string Version = "0.3.0";
 
     public static void Initialize()
     {
@@ -30,11 +30,11 @@ public static class ModEntry
             int registered = CardRegistry.RegisterAll(CardStore.Cards);
             new Harmony(HarmonyId).PatchAll(typeof(ModEntry).Assembly);
             CardStore.RefreshInBackground();
-            Log.Info($"[slay_the_spire2_custom_card] v{Version} loaded. cards={registered} enabled={ModConfig.Enabled} consent={ModConfig.ConsentAccepted} fetch={ModConfig.Fetch} data=user://dood_custom_cards/");
+            Log.Info($"[slay_the_spire2_original_card_maker] v{Version} loaded. cards={registered} enabled={ModConfig.Enabled} consent={ModConfig.ConsentAccepted} fetch={ModConfig.Fetch} data=user://dood_custom_cards/");
         }
         catch (Exception e)
         {
-            Log.Error($"[slay_the_spire2_custom_card] initialize failed: {e}");
+            Log.Error($"[slay_the_spire2_original_card_maker] initialize failed: {e}");
         }
     }
 }

@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!--
-    slay_the_spire2_custom_card: dood.gg のカードメーカーで作られたカードを Slay the Spire 2 の報酬プールに混ぜる mod。
+    slay_the_spire2_original_card_maker: dood.gg のオリジナルカードメーカーで作られたカードを Slay the Spire 2 の報酬プールに混ぜる mod。
     ビルド: build.ps1 を参照（ゲーム同梱の sts2.dll / 0Harmony.dll / GodotSharp.dll を参照する）。
   -->
 
@@ -10,9 +10,9 @@
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <AssemblyName>slay_the_spire2_custom_card</AssemblyName>
-    <RootNamespace>slay_the_spire2_custom_card</RootNamespace>
-    <Version>0.2.1</Version>
+    <AssemblyName>slay_the_spire2_original_card_maker</AssemblyName>
+    <RootNamespace>slay_the_spire2_original_card_maker</RootNamespace>
+    <Version>0.3.0</Version>
 
     <!-- mods/ 配下の *.json はすべてマニフェストと見なされるので deps.json / runtimeconfig.json を出さない -->
     <GenerateDependencyFile>false</GenerateDependencyFile>

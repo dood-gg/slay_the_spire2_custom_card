@@ -2,7 +2,7 @@ using System.Text;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
 
-namespace slay_the_spire2_custom_card;
+namespace slay_the_spire2_original_card_maker;
 
 /// <summary>
 /// 券面の題名と本文を、ゲームの cards テーブルの形で組む（ENTRY.title / ENTRY.description）。

@@ -7,7 +7,7 @@ using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
 
-namespace slay_the_spire2_custom_card;
+namespace slay_the_spire2_original_card_maker;
 
 /// <summary>効果テンプレ 1 件を、ゲームの命令と DynamicVar に写したもの。</summary>
 internal sealed class Step
@@ -135,7 +135,7 @@ internal sealed class EffectPlan
         {
             if (noEnemyTarget && e.Kind is "damage" or "apply")
             {
-                Log.Warn($"[slay_the_spire2_custom_card] '{d.Name}': {e.Kind} on a {p.Type} card has no target; effect skipped");
+                Log.Warn($"[slay_the_spire2_original_card_maker] '{d.Name}': {e.Kind} on a {p.Type} card has no target; effect skipped");
                 continue;
             }
             var s = new Step { Kind = e.Kind, All = e.Str("target", "enemy") == "all", Base = Math.Max(0, e.Int("n", 1)), Up = e.UpInt("n") };
@@ -155,7 +155,7 @@ internal sealed class EffectPlan
                     s.PowerType = ResolvePower(e.Str("power", ""));
                     if (s.PowerType == null)
                     {
-                        Log.Warn($"[slay_the_spire2_custom_card] '{d.Name}': power '{e.Str("power", "")}' is not in this game; effect skipped");
+                        Log.Warn($"[slay_the_spire2_original_card_maker] '{d.Name}': power '{e.Str("power", "")}' is not in this game; effect skipped");
                         continue;
                     }
                     s.Var = Name(s.PowerType.Name);

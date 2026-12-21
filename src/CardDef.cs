@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.RegularExpressions;
 
-namespace slay_the_spire2_custom_card;
+namespace slay_the_spire2_original_card_maker;
 
 /// <summary>効果テンプレの 1 件（サイトの card.effects[]。kind と欄の値、強化後の値）。</summary>
 internal sealed class EffectDef
@@ -17,7 +17,7 @@ internal sealed class EffectDef
 }
 
 /// <summary>
-/// dood.gg のカード作成キットが保存したカード 1 枚（API の custom_cards の行）。
+/// dood.gg のオリジナルカードメーカーが保存したカード 1 枚（API の custom_cards の行）。
 /// 値はサイト／API と同じ英大文字の定数（cardType ATTACK/SKILL/POWER/CURSE/STATUS、cardColor IRONCLAD/…/COLORLESS/CURSE、
 /// rarity BASIC/COMMON/UNCOMMON/RARE/CURSE/STATUS、cost "0"〜"5" / "X" / "-"）。
 /// ゲーム内 ID は型名から作られる（ModelDb.GetEntry = StringHelper.Slugify(型名)）。

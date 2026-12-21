@@ -6,7 +6,7 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes.Screens.MainMenu;
 using MegaCrit.Sts2.Core.Runs;
 
-namespace slay_the_spire2_custom_card;
+namespace slay_the_spire2_original_card_maker;
 
 /// <summary>
 /// 文言の差し込み。LocManager は言語を読むたびに新しいテーブルの辞書を作って SetLanguageInternal に渡すので、
@@ -24,7 +24,7 @@ internal static class LocPatch
         }
         catch (Exception e)
         {
-            Log.Warn($"[slay_the_spire2_custom_card] loc merge failed for {language}: {e.Message}");
+            Log.Warn($"[slay_the_spire2_original_card_maker] loc merge failed for {language}: {e.Message}");
         }
     }
 }
@@ -49,7 +49,7 @@ internal static class BigPortraitPatch
 }
 
 /// <summary>
-/// プールの門。カスタムカードがオフ（メニューの設定、またはオフで始めたラン）のときは、プールの AllCards からカスタムカードを外す。
+/// プールの門。オリジナルカードがオフ（メニューの設定、またはオフで始めたラン）のときは、プールの AllCards からオリジナルカードを外す。
 /// 報酬・店・変化・戦闘中の生成はすべて CardPoolModel.GetUnlockedCards → AllCards を通るので、ここ 1 か所で足りる。
 /// プールは結果を配列で持っているので、同じ配列なら前回の絞り込みを使い回す。
 /// </summary>
@@ -86,7 +86,7 @@ internal static class RunInitPatch
     }
 }
 
-/// <summary>メインメニューに「カスタムカード: オン/オフ」のボタンを足す。</summary>
+/// <summary>メインメニューに「オリジナルカード: オン/オフ」のボタンを足す。</summary>
 [HarmonyPatch(typeof(NMainMenu), "_Ready")]
 internal static class MainMenuPatch
 {
@@ -98,7 +98,7 @@ internal static class MainMenuPatch
         }
         catch (Exception e)
         {
-            Log.Warn($"[slay_the_spire2_custom_card] main menu button failed: {e.Message}");
+            Log.Warn($"[slay_the_spire2_original_card_maker] main menu button failed: {e.Message}");
         }
     }
 }

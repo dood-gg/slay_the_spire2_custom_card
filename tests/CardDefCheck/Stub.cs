@@ -1,4 +1,4 @@
-namespace slay_the_spire2_custom_card;
+namespace slay_the_spire2_original_card_maker;
 /// <summary>本物は HTTP を持つので、形の検査だけ写した差し替え（CardDef.FromJson が呼ぶのはこれだけ）。</summary>
 internal static class DoodApi
 {

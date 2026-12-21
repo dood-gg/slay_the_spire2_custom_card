@@ -1,11 +1,11 @@
 using MegaCrit.Sts2.Core.Logging;
 
-namespace slay_the_spire2_custom_card;
+namespace slay_the_spire2_original_card_maker;
 
 /// <summary>
 /// dood.gg の API との通信。
 /// - `HttpClient` は Godot.HttpClient と名前が衝突するので System.Net.Http を完全修飾。
-/// - api.dood.gg は短い User-Agent を受け付けないことがあるので、ブラウザ風の UA に mod 名と版を添える（dood Pick Log と同じ）。
+/// - api.dood.gg は短い User-Agent を受け付けないことがあるので、ブラウザ風の UA に mod 名と版を添える（slay_the_spire2_pick_assist と同じ）。
 /// - 絵は POST /media が置いた `https://…/uploads/images/…` だけ落とす（API も同じ規則で受け付けている）。
 /// - 起動時の同期取得は Task.Run の中で await し、メインスレッド（Godot の同期コンテキスト）で待つだけにする。
 /// </summary>
@@ -23,7 +23,7 @@ internal static class DoodApi
         var http = new System.Net.Http.HttpClient(handler) { Timeout = TimeSpan.FromSeconds(timeoutSeconds) };
         http.DefaultRequestHeaders.TryAddWithoutValidation(
             "User-Agent",
-            $"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) slay_the_spire2_custom_card/{ModEntry.Version} Chrome/130.0 Safari/537.36");
+            $"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) slay_the_spire2_original_card_maker/{ModEntry.Version} Chrome/130.0 Safari/537.36");
         http.DefaultRequestHeaders.TryAddWithoutValidation("Accept", "application/json");
         return http;
     }
@@ -37,7 +37,7 @@ internal static class DoodApi
         }
         catch (Exception e)
         {
-            Log.Warn($"[slay_the_spire2_custom_card] {what} failed: {e.Message}");
+            Log.Warn($"[slay_the_spire2_original_card_maker] {what} failed: {e.Message}");
             return null;
         }
     }
@@ -48,7 +48,7 @@ internal static class DoodApi
         using var res = await http.GetAsync(url).ConfigureAwait(false);
         if (!res.IsSuccessStatusCode)
         {
-            Log.Warn($"[slay_the_spire2_custom_card] {what} HTTP {(int)res.StatusCode}");
+            Log.Warn($"[slay_the_spire2_original_card_maker] {what} HTTP {(int)res.StatusCode}");
             return null;
         }
         return await res.Content.ReadAsStringAsync().ConfigureAwait(false);

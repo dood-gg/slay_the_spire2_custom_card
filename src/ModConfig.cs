@@ -3,12 +3,12 @@ using System.Text.Json;
 using Godot;
 using MegaCrit.Sts2.Core.Logging;
 
-namespace slay_the_spire2_custom_card;
+namespace slay_the_spire2_original_card_maker;
 
 /// <summary>
 /// user://dood_custom_cards/config.json（%APPDATA%\SlayTheSpire2\dood_custom_cards\config.json）。無ければ既定値で作る。
 /// {
-///   "enabled": false,            // カスタムカードを報酬プールに混ぜる（メインメニューの「カスタムカード」で切り替わる。次に始めるランから効く）
+///   "enabled": false,            // オリジナルカードを報酬プールに混ぜる（メインメニューの「オリジナルカード」で切り替わる。次に始めるランから効く）
 ///   "consent_accepted": false,   // 初回の同意（投稿者の絵と本文を取り込む・統計の対象外になる）を済ませたか
 ///   "fetch": true,               // false にすると外部通信を一切しない（カードの束も絵も取らない。手元のキャッシュだけで動く）
 ///   "api_base": "https://api.dood.gg",
@@ -67,11 +67,11 @@ internal static class ModConfig
                 }
                 PinnedIds = list;
             }
-            Log.Info($"[slay_the_spire2_custom_card] config: enabled={Enabled} consent={ConsentAccepted} fetch={Fetch} per_color={PerColor} max_cards={MaxCards} pinned={PinnedIds.Count}");
+            Log.Info($"[slay_the_spire2_original_card_maker] config: enabled={Enabled} consent={ConsentAccepted} fetch={Fetch} per_color={PerColor} max_cards={MaxCards} pinned={PinnedIds.Count}");
         }
         catch (Exception e)
         {
-            Log.Warn($"[slay_the_spire2_custom_card] config.json ignored: {e.Message}");
+            Log.Warn($"[slay_the_spire2_original_card_maker] config.json ignored: {e.Message}");
         }
     }
 
@@ -95,7 +95,7 @@ internal static class ModConfig
         }
         catch (Exception e)
         {
-            Log.Warn($"[slay_the_spire2_custom_card] config.json could not be written: {e.Message}");
+            Log.Warn($"[slay_the_spire2_original_card_maker] config.json could not be written: {e.Message}");
         }
     }
 

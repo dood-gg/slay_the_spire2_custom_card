@@ -4,17 +4,17 @@ using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes.Screens.CardLibrary;
 
-namespace slay_the_spire2_custom_card;
+namespace slay_the_spire2_original_card_maker;
 
 /// <summary>
-/// 図鑑（カードライブラリ）にカスタムカードを出す（2026-12-17）。
+/// 図鑑（カードライブラリ）にオリジナルカードを出す（2026-12-17）。
 ///
 /// 図鑑は `_Ready` で ModelDb.AllCards（Preload 時点のプールの中身で固定）から一覧を作り、
 /// 「プールの GetUnlockedCards に無い札 = ロック中」「Progress.DiscoveredCards に無い札 = ???」にする。
-/// カスタムカードは切替がオフだとプールから外れていて一覧にも無く、オンでもランで見るまで ??? のままなので、
+/// オリジナルカードは切替がオフだとプールから外れていて一覧にも無く、オンでもランで見るまで ??? のままなので、
 ///   1. `_Ready` の後で、無い札を同じプールの札の末尾に足す（切替に関係なく常に並ぶ。ゲーム進行には影響しない。
 ///      ModelDb.AllCards を読むのは図鑑・統計画面・開発コンソールだけ）
-///   2. `GetCardVisibility` でカスタムカードは常に Visible（ロックも ??? もしない）
+///   2. `GetCardVisibility` でオリジナルカードは常に Visible（ロックも ??? もしない）
 /// </summary>
 [HarmonyPatch(typeof(NCardLibraryGrid), "_Ready")]
 internal static class LibraryGridReadyPatch
@@ -38,11 +38,11 @@ internal static class LibraryGridReadyPatch
                 present.Add(card.Id);
                 added++;
             }
-            if (added > 0) Log.Info($"[slay_the_spire2_custom_card] card library: added {added} custom cards to the list");
+            if (added > 0) Log.Info($"[slay_the_spire2_original_card_maker] card library: added {added} original cards to the list");
         }
         catch (Exception e)
         {
-            Log.Warn($"[slay_the_spire2_custom_card] card library list patch failed: {e.Message}");
+            Log.Warn($"[slay_the_spire2_original_card_maker] card library list patch failed: {e.Message}");
         }
     }
 

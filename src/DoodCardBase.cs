@@ -3,7 +3,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 
-namespace slay_the_spire2_custom_card;
+namespace slay_the_spire2_original_card_maker;
 
 /// <summary>
 /// データで動くカードの基底。札ごとの型（CardRegistry が Emit で作る）はこれを継承し、コンストラクタで uid を渡すだけ。
@@ -11,7 +11,7 @@ namespace slay_the_spire2_custom_card;
 /// - abstract にしてある。ゲームは mod の DLL にある AbstractModel の**具象**派生型を全部 ModelDb に登録する
 ///   （ReflectionHelper.GetSubtypesInMods は IsAbstract を除く）ので、基底が具象だと CARD.DOOD_CARD_BASE という札ができてしまう。
 /// - Pool / VisualCardPool は色から直接引く。既定の実装はプールの AllCardIds に自分が含まれるかで探すが、
-///   カスタムカードがオフのランでは PoolGate が AllCards から外すので、そのままだと「どのプールにも無い」例外になる。
+///   オリジナルカードがオフのランでは PoolGate が AllCards から外すので、そのままだと「どのプールにも無い」例外になる。
 /// - PortraitPath はゲームの「絵なし」用の絵（MissingPortraitPath）を指す。実際の絵は PortraitPatch が差し替える
 ///   （Portrait の getter は virtual でないため）。PortraitPngPath は無いパスにして HasPortrait を偽にする。
 /// - 本文・題名は LocPatch が cards テーブルに入れる（ENTRY.title / ENTRY.description）。
