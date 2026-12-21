@@ -14,7 +14,8 @@ internal static class DoodApi
     public static string PackUrl =>
         $"{ModConfig.ApiBase}/custom-cards/pack?game=slay-the-spire-2&per_color={ModConfig.PerColor}&limit={ModConfig.MaxCards}";
 
-    public static string CardUrl(string id) => $"{ModConfig.ApiBase}/custom-cards/{Uri.EscapeDataString(id)}";
+    /// <summary>pinned_ids の 1 件。`?mod=1` を付けると API が「mod で配ってよい」に同意した札だけ返す（2026-12-21）。</summary>
+    public static string CardUrl(string id) => $"{ModConfig.ApiBase}/custom-cards/{Uri.EscapeDataString(id)}?mod=1";
 
     private static System.Net.Http.HttpClient Create(int timeoutSeconds)
     {

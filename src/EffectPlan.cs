@@ -210,7 +210,9 @@ internal sealed class EffectPlan
                 case "damage":
                     {
                         var cmd = DamageCmd.Attack(card.DynamicVars[s.Var].BaseValue);
-                        if (s.HitVar != null) cmd = cmd.WithHitCount(Math.Max(1, card.DynamicVars[s.HitVar].IntValue));
+                        // 連撃数は命令を出す直前でも留める（CardDef が範囲で丸めているが、強化の差分や将来の経路で
+                        // 大きな値が来ても 1 ターンが終わらなくならないように）
+                        if (s.HitVar != null) cmd = cmd.WithHitCount(Math.Clamp(card.DynamicVars[s.HitVar].IntValue, 1, 20));
                         cmd = cmd.FromCard(card, cardPlay);
                         cmd = !s.All && cardPlay.Target != null ? cmd.Targeting(cardPlay.Target) : cmd.TargetingAllOpponents(card.CombatState!);
                         await cmd.WithHitFx("vfx/vfx_attack_slash").Execute(choiceContext);

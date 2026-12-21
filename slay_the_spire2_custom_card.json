@@ -3,7 +3,7 @@
   "name": "slay_the_spire2_custom_card",
   "author": "dood.gg",
   "description": "Unofficial. Adds cards made with the dood.gg Card Maker (by their authors, with their consent) to the card reward pools. Off by default: toggle 'Custom Cards' on the main menu; applies to runs you start afterwards. Connects to dood.gg at startup to fetch the card pack and art ({\"fetch\": false} in config.json stops all network). Uploads nothing. Only cards served by the dood.gg API are loaded. Details: https://dood.gg/en/slay-the-spire-2/mod/",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "min_game_version": "0.115.0",
   "has_pck": false,
   "has_dll": true,

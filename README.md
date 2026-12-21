@@ -141,6 +141,12 @@ The first launch has no cached pack yet, so cards appear from the **second** lau
   rewards, shops, transforms or combat generation.
 - Card art is downloaded to `art/` and shown through a Harmony patch on `CardModel.Portrait` /
   `BigPortrait` (those getters are not virtual).
+- **Card data is range-checked on the way in** (`CardDef.FromJson`). Every numeric field is clamped to
+  the same range the Card Maker's form allows — damage 1-99 over 1-9 hits, block / heal / HP loss
+  1-99, draw and energy 1-9, debuff and buff stacks 1-20 — for both the base and the upgraded value,
+  and fields that are not part of that effect are dropped. `cards.json` is a plain file you can edit,
+  so the mod does not trust it: a hand-written `"n": 2000000000` becomes the field's maximum, not two
+  billion. The site's API applies the same table before storing a card.
 
 Limitations: cost X means "spend all energy, effect happens once" (not "repeat X times"); upgraded
 free text is not shown; curses and status cards never appear in rewards (the game's rule);
@@ -158,6 +164,13 @@ Needs .NET 9 and a copy of the game: the project references the game's own `sts2
 `...\Slay the Spire 2\data_sts2_windows_x86_64` (pass `-GameDir` if yours is elsewhere).
 Those are not redistributed here, and neither is the built DLL — grab the zip from the download page
 above.
+
+The range checks run without the game:
+
+```powershell
+cd tests\CardDefCheck
+dotnet run -c Release
+```
 
 ## Reporting a card
 
@@ -262,4 +275,9 @@ Mega Crit Games とは無関係です。配布物（zip とチェックサム）
 
 導入は zip をゲームのフォルダに展開（`mods\slay_the_spire2_custom_card\`）→ *Mods* で有効化 → 再起動。
 **初回の起動には束のキャッシュが無いので、カードは 2 回目の起動から出ます**（型はゲームの初期化中にしか作れないため）。
+**値は取り込みのときに範囲で丸めます**（`CardDef.FromJson`）。数の欄はカードメーカーの入力欄と同じ範囲
+（ダメージ 1〜99 を 1〜9 回、ブロック・回復・HP 喪失 1〜99、ドローとエナジー 1〜9、デバフ・バフ 1〜20）に、
+強化後の値も含めて収めます。その効果に無い欄は落とします。`cards.json` は手で書き替えられるファイルなので
+mod はその中身を信用せず、手書きの `"n": 2000000000` は上限に丸まります（同じ表をサイトの API も保存前に当てています）。
+
 手元のファイル・仕組み・制限・ビルド方法は上の英語の節と同じです。

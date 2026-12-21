@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
   slay_the_spire2_custom_card mod をビルドし、dist\mods\slay_the_spire2_custom_card に配置する。-Install でゲームの mods\ にもコピーする。
 

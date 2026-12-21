@@ -12,7 +12,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>slay_the_spire2_custom_card</AssemblyName>
     <RootNamespace>slay_the_spire2_custom_card</RootNamespace>
-    <Version>0.2.0</Version>
+    <Version>0.2.1</Version>
 
     <!-- mods/ 配下の *.json はすべてマニフェストと見なされるので deps.json / runtimeconfig.json を出さない -->
     <GenerateDependencyFile>false</GenerateDependencyFile>
@@ -26,7 +26,8 @@
     <DebugSymbols>false</DebugSymbols>
     <Deterministic>true</Deterministic>
     <PathMap>$(MSBuildProjectDirectory)=/src</PathMap>
-    <DefaultItemExcludes>$(DefaultItemExcludes);dist\**;tools\**</DefaultItemExcludes>
+    <!-- tests\ は自分の csproj で回す（ここに取り込むと DoodApi のスタブが二重定義になる） -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);dist\**;tools\**;tests\**</DefaultItemExcludes>
 
     <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Slay the Spire 2</GameDir>
     <Sts2DataDir Condition="'$(Sts2DataDir)' == ''">$(GameDir)\data_sts2_windows_x86_64</Sts2DataDir>

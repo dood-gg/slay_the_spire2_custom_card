@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    CardDef.FromJson の範囲検査だけを、ゲームの DLL 無しで確かめる（2026-12-21）。
+    mod 本体は Godot と Sts2 の DLL を参照するのでそのままでは回せない。ここでは CardDef.cs だけを
+    取り込み、唯一の外部参照 DoodApi.IsAllowedArtUrl は Stub.cs で差し替える。
+
+      cd tests/CardDefCheck && dotnet run -c Release
+
+    見るもの: cards.json を手で書き替えても、kind ごとの範囲（サイトの card-maker-effects.ts、
+    API の EFFECT_SPECS と同じ値）の外の数がゲームの命令に入らないこと。
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>slay_the_spire2_custom_card</RootNamespace>
+    <AssemblyName>CardDefCheck</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="../../src/CardDef.cs" />
+    <Compile Include="Stub.cs" />
+    <Compile Include="Program.cs" />
+  </ItemGroup>
+
+</Project>

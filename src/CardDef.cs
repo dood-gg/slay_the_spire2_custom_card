@@ -57,6 +57,30 @@ internal sealed class CardDef
     private static readonly Regex UidRe = new("^[0-9a-f]{32}$", RegexOptions.Compiled);
     private static readonly Regex ParamKeyRe = new("^[a-z]{1,12}$", RegexOptions.Compiled);
 
+    /// <summary>
+    /// kind ごとの数の欄と範囲。**サイトの src/lib/card-maker-effects.ts と API の EFFECT_SPECS と同じ値**。
+    ///
+    /// API が検査するようになった（2026-12-21）が、mod が読む cards.json は利用者が手で置けるので
+    /// ここでも丸める。表に無い数の欄は落とす（効果は既定値で動く）。
+    /// </summary>
+    private static readonly Dictionary<string, Dictionary<string, (int Min, int Max)>> Ranges = new()
+    {
+        ["damage"] = new() { ["n"] = (1, 99), ["t"] = (1, 9) },
+        ["block"] = new() { ["n"] = (1, 99) },
+        ["draw"] = new() { ["n"] = (1, 9) },
+        ["energy"] = new() { ["n"] = (1, 9) },
+        ["apply"] = new() { ["n"] = (1, 20) },
+        ["gain"] = new() { ["n"] = (1, 20) },
+        ["heal"] = new() { ["n"] = (1, 99) },
+        ["loseHp"] = new() { ["n"] = (1, 99) },
+    };
+    /// <summary>記号の欄に許す値（数の欄は Ranges）。表に無い欄名は落とす</summary>
+    private static readonly Dictionary<string, HashSet<string>> Tokens = new()
+    {
+        ["target"] = new() { "enemy", "all" },
+        ["power"] = new(StringComparer.Ordinal),   // パワー名は EffectPlan.ResolvePower が見る
+    };
+
     /// <summary>API の行（id / name / locale / card / art_url / author_name / votes / created_at）から作る。形が違えば null（呼び手が飛ばす）。</summary>
     public static CardDef? FromJson(JsonElement row, out string? why)
     {
@@ -103,6 +127,7 @@ internal sealed class CardDef
                     string kind = Str(e, "kind") ?? "";
                     if (!Kinds.Contains(kind)) continue;
                     var ef = new EffectDef { Kind = kind };
+                    var range = Ranges[kind];
                     if (e.TryGetProperty("p", out var p) && p.ValueKind == JsonValueKind.Object)
                     {
                         foreach (var prop in p.EnumerateObject())
@@ -114,14 +139,34 @@ internal sealed class CardDef
                                 JsonValueKind.String => prop.Value.GetString(),
                                 _ => null,
                             };
-                            if (val != null && val.Length <= 24) ef.P[prop.Name] = val;
+                            if (val == null || val.Length > 24) continue;
+                            if (range.TryGetValue(prop.Name, out var r))
+                            {
+                                // 数の欄。`6` でも `"6"` でも、桁あふれでも範囲に丸める（文字列のまま通すと
+                                // EffectPlan の int.TryParse が 20 億を読む）
+                                if (!int.TryParse(val, System.Globalization.NumberStyles.AllowLeadingSign, System.Globalization.CultureInfo.InvariantCulture, out int num))
+                                {
+                                    // int に収まらない桁数なら符号だけ見て端へ寄せる（"999…" → 上限、"-999…" → 下限）。
+                                    // 数字ですらなければ下限（読めない値を強い側に倒さない）
+                                    string t = val.Trim();
+                                    bool neg = t.StartsWith('-');
+                                    string digits = neg || t.StartsWith('+') ? t[1..] : t;
+                                    num = digits.Length > 0 && digits.All(char.IsAsciiDigit) ? (neg ? r.Min : r.Max) : r.Min;
+                                }
+                                ef.P[prop.Name] = Math.Clamp(num, r.Min, r.Max).ToString(System.Globalization.CultureInfo.InvariantCulture);
+                            }
+                            else if (Tokens.ContainsKey(prop.Name)) ef.P[prop.Name] = val;
+                            // 表に無い欄は落とす（UI にも API にも無い欄なので、効果の意味が変わらない）
                         }
                     }
                     if (e.TryGetProperty("up", out var up) && up.ValueKind == JsonValueKind.Object)
                     {
                         foreach (var prop in up.EnumerateObject())
                         {
-                            if (ParamKeyRe.IsMatch(prop.Name) && prop.Value.ValueKind == JsonValueKind.Number && prop.Value.TryGetInt32(out int n)) ef.Up[prop.Name] = n;
+                            // 強化できるのは**数の欄だけ**（記号の欄・知らない欄は落とす）。範囲も p と同じ
+                            if (!range.TryGetValue(prop.Name, out var r)) continue;
+                            if (prop.Value.ValueKind != JsonValueKind.Number || !prop.Value.TryGetInt32(out int n)) continue;
+                            ef.Up[prop.Name] = Math.Clamp(n, r.Min, r.Max);
                         }
                     }
                     d.Effects.Add(ef);

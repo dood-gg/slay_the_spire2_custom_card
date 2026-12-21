@@ -19,7 +19,7 @@ public static class ModEntry
 {
     public const string ModId = "slay_the_spire2_custom_card";
     public const string HarmonyId = "gg.dood.sts2.customcards";
-    public const string Version = "0.2.0";
+    public const string Version = "0.2.1";
 
     public static void Initialize()
     {
